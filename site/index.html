@@ -171,6 +171,31 @@ section{padding:96px 0}
 .visual{position:relative;padding:18px}
 .visual .art{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .visual svg{display:block;width:100%;height:auto}
+/* ===== table: predogled z lastnim dizajnom ===== */
+.sz-stage{position:relative;aspect-ratio:4/3;background:linear-gradient(#1a1917,#141311)}
+.sz-floor{position:absolute;left:0;right:0;bottom:0;height:7%;background:#0c0b0a;border-top:1px solid var(--line)}
+.sz-door{position:absolute;bottom:7%;border:1px solid var(--line);border-bottom:0;background:rgba(255,255,255,.02);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:11px;line-height:1.3;opacity:.8}
+.sz-sign{position:absolute;display:grid;place-items:center;background:var(--bg);border:1px solid #3a3935;box-shadow:0 14px 30px -12px rgba(0,0,0,.8);transition:all .25s}
+.sz-sign img{width:100%;height:100%;object-fit:contain;display:block}
+.sz-sign img[hidden]{display:none}
+.sz-ph{display:grid;justify-items:center;gap:.35em;text-align:center;color:var(--text);padding:4%;overflow:hidden}
+.sz-ph b{font-family:var(--display);font-weight:900;line-height:1;text-shadow:-2px 1px 0 rgba(94,200,193,.8),2px -1px 0 rgba(94,200,193,.8);white-space:nowrap}
+.sz-ph i{display:block;width:36%;height:3px;background:var(--teal)}
+.sz-ph small{color:var(--muted);font-size:.42em;white-space:nowrap}
+.sz-dw,.sz-dh{position:absolute;font-size:11px;font-weight:700;color:var(--teal);white-space:nowrap}
+.sz-dw{left:0;right:0;bottom:100%;text-align:center;padding-bottom:4px;border-bottom:1px solid var(--teal);margin-bottom:5px}
+.sz-dh{right:100%;top:0;bottom:0;display:flex;align-items:center;padding-right:5px;margin-right:5px;border-right:1px solid var(--teal)}
+.sz-ctl{display:grid;gap:16px;margin-top:22px}
+.sz-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.sz-up{position:relative;overflow:hidden}
+.sz-up input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.sz-fn{color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.sz-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sz-lock{display:flex;align-items:center;gap:10px;cursor:pointer}
+.sz-lock input{width:18px;height:18px;padding:0;accent-color:var(--teal)}
+.sz-info{color:var(--text);font-weight:700;margin:0}
+.sz-note{color:var(--muted);font-size:13px;margin:0}
+.sz .btn{justify-self:start}
 
 /* tabela */
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
@@ -425,19 +450,31 @@ html.js-anim .strip .track{animation:none}
         <p class="note">Izdelamo tudi samo eno tablo ali en napis. Pri izbiri velikosti in materiala vam z veseljem svetujemo.</p>
         <div class="btns"><a class="btn primary" href="#kontakt">Pošlji povpraševanje <span class="arr">→</span></a></div>
       </div>
-      <div class="visual">
+      <div class="visual sz">
         <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
-        <div class="art"><svg viewBox="0 0 400 300" aria-hidden="true">
-          <rect width="400" height="300" fill="#1a1917"/>
-          <rect x="60" y="56" width="280" height="128" rx="6" fill="#100f0d" stroke="#2a2d35"/>
-          <text x="200" y="118" text-anchor="middle" font-family="Unbounded, Arial" font-weight="900" font-size="30" fill="#5ec8c1" opacity=".8" transform="translate(-2 1)">VAŠ LOKAL</text>
-          <text x="200" y="118" text-anchor="middle" font-family="Unbounded, Arial" font-weight="900" font-size="30" fill="#5ec8c1" opacity=".8" transform="translate(2 -1)">VAŠ LOKAL</text>
-          <text x="200" y="118" text-anchor="middle" font-family="Unbounded, Arial" font-weight="900" font-size="30" fill="#ffffff">VAŠ LOKAL</text>
-          <rect x="150" y="136" width="100" height="4" fill="#5ec8c1"/>
-          <text x="200" y="164" text-anchor="middle" font-family="Manrope, Arial" font-size="14" fill="#9097a3">odprto vsak dan 8–20</text>
-          <rect x="120" y="206" width="160" height="94" fill="#5ec8c1" opacity=".12" stroke="#2a2d35"/>
-          <text x="200" y="250" text-anchor="middle" font-family="Manrope, Arial" font-weight="700" font-size="15" fill="#ffffff">PON–PET 8–16</text>
-        </svg></div>
+        <div class="art sz-stage" id="szStage" aria-label="Predogled table na steni">
+          <div class="sz-floor"></div>
+          <div class="sz-door" id="szDoor"><span>vrata<br>90 × 200 cm</span></div>
+          <div class="sz-sign" id="szSign">
+            <span class="sz-dw" id="szDw">80 cm</span><span class="sz-dh" id="szDh">50 cm</span>
+            <img id="szImg" alt="Vaš dizajn" hidden>
+            <div class="sz-ph" id="szPh"><b>VAŠ LOKAL</b><i></i><small>vaš dizajn tukaj</small></div>
+          </div>
+        </div>
+        <div class="sz-ctl">
+          <div class="sz-top">
+            <label class="btn ghost sz-up">Naloži svoj dizajn<input type="file" id="szFile" accept="image/*,.svg"></label>
+            <span class="sz-fn" id="szFn">PNG, JPG ali SVG</span>
+          </div>
+          <div class="sz-two">
+            <label for="szW">Širina (cm)<input id="szW" type="number" inputmode="numeric" min="5" max="1000" value="80"></label>
+            <label for="szH">Višina (cm)<input id="szH" type="number" inputmode="numeric" min="5" max="1000" value="50"></label>
+          </div>
+          <label class="sz-lock"><input type="checkbox" id="szLock" checked> Ohrani razmerje dizajna</label>
+          <p class="sz-info" id="szInfo">Površina: 0,40 m²</p>
+          <a class="btn primary" id="szSend" href="#kontakt">Pošlji povpraševanje s to mero <span class="arr">→</span></a>
+          <p class="sz-note">Dizajn vidite samo vi, ostane v vašem brskalniku. Datoteko nam po povpraševanju pošljite na info@printexdesign.si.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -650,6 +687,56 @@ html.js-anim .strip .track{animation:none}
     var out=document.getElementById('copied'),fail=function(){out.textContent='Kopiranje ni uspelo. Označite besedilo in ga kopirajte ročno.'};
     try{navigator.clipboard.writeText(msg.textContent).then(function(){out.textContent='Kopirano.'},fail)}catch(e){fail()}
   });
+})();
+</script>
+<script>
+/* ===== table: lasten dizajn na mero ===== */
+(function(){
+  var st=document.getElementById('szStage');if(!st)return;
+  var sign=document.getElementById('szSign'),door=document.getElementById('szDoor'),img=document.getElementById('szImg'),ph=document.getElementById('szPh'),
+      W=document.getElementById('szW'),H=document.getElementById('szH'),lock=document.getElementById('szLock'),
+      fn=document.getElementById('szFn'),info=document.getElementById('szInfo'),file=document.getElementById('szFile'),name='';
+  var ratio=80/50;
+  function num(el){var n=parseFloat(String(el.value).replace(',','.'));return n>0?Math.min(n,1000):0}
+  function draw(){
+    var w=num(W)||1,h=num(H)||1,sw=st.clientWidth,sh=st.clientHeight;
+    var wallW=Math.max(320,w*1.25+190,(h+120)*1.33*1.15);  /* koliko cm stene je vidno */
+    var k=sw/wallW,floor=sh*.07;
+    door.style.width=90*k+'px';door.style.height=200*k+'px';door.style.right=sw*.06+'px';
+    door.style.display=200*k>sh*.93?'none':'grid';
+    var pw=w*k,phh=h*k,left=Math.max(54,(sw-sw*.06-90*k-pw)/2),centerY=sh-floor-160*k;
+    var top=Math.min(Math.max(22,centerY-phh/2),sh-floor-phh-6);
+    sign.style.width=pw+'px';sign.style.height=phh+'px';sign.style.left=left+'px';sign.style.top=Math.max(22,top)+'px';
+    ph.style.fontSize=Math.max(5,Math.min(pw/11,phh/3.4))+'px';
+    document.getElementById('szDw').textContent=fmt(w)+' cm';document.getElementById('szDh').textContent=fmt(h)+' cm';
+    info.textContent='Površina: '+(w*h/10000).toFixed(2).replace('.',',')+' m²';
+  }
+  function fmt(n){return String(Math.round(n*10)/10).replace('.',',')}
+  W.addEventListener('input',function(){if(lock.checked&&num(W))H.value=Math.round(num(W)/ratio);draw()});
+  H.addEventListener('input',function(){if(lock.checked&&num(H))W.value=Math.round(num(H)*ratio);draw()});
+  lock.addEventListener('change',function(){if(lock.checked&&num(W)&&num(H))ratio=num(W)/num(H)});
+  file.addEventListener('change',function(){
+    var f=file.files&&file.files[0];if(!f)return;
+    if(!/^image\//.test(f.type)&&!/\.svg$/i.test(f.name)){fn.textContent='Izberite sliko (PNG, JPG ali SVG).';return}
+    var r=new FileReader();
+    r.onload=function(){
+      img.onload=function(){
+        if(img.naturalWidth&&img.naturalHeight){ratio=img.naturalWidth/img.naturalHeight;lock.checked=true;H.value=Math.round((num(W)||80)/ratio)}
+        img.hidden=false;ph.style.display='none';name=f.name;fn.textContent=f.name;draw();
+      };
+      img.src=r.result;
+    };
+    r.readAsDataURL(f);
+  });
+  document.getElementById('szSend').addEventListener('click',function(){
+    var o=document.getElementById('opis');if(!o)return;
+    var t='Tabla / napis, velikost '+fmt(num(W))+' × '+fmt(num(H))+' cm'+(name?'. Dizajn: '+name+' (pošljem po e-pošti)':'')+'.';
+    o.value=o.value?t+'\n'+o.value:t;
+  });
+  window.addEventListener('resize',draw);
+  new MutationObserver(draw).observe(document.querySelector('[data-view="table-in-napisi"]'),{attributes:true});
+  window.addEventListener('hashchange',function(){setTimeout(draw,50)});
+  draw();
 })();
 </script>
 <script>
