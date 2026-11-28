@@ -231,7 +231,7 @@ section{padding:96px 0}
 .tx-row .btn{padding:12px 20px;font-size:14px}
 .tx-row .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .tx-cols{display:flex;flex-wrap:wrap;gap:10px}
-.tx-cols button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.tx-cols button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
 .tx-cols button[aria-pressed="true"]{outline:2px solid var(--teal);outline-offset:3px}
 .tx-lbl{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:8px}
 .tx-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -599,22 +599,34 @@ html.js-anim .strip .track{animation:none}
       <div class="visual sz tx">
         <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
         <div class="art tx-stage">
-          <canvas id="txCanvas" width="800" height="800" aria-label="Predogled puloverja z vašim motivom"></canvas>
+          <canvas id="txCanvas" width="800" height="800" aria-label="Predogled oblačila z vašim motivom"></canvas>
         </div>
-        <p class="sz-note tx-hint" id="txHint">Naložite sliko, nato jo povlecite po puloverju na želeno mesto.</p>
+        <p class="sz-note tx-hint" id="txHint">Naložite sliko, nato jo povlecite po oblačilu na želeno mesto.</p>
         <div class="sz-ctl">
+          <div class="nl-shapes" id="txKind" aria-label="Oblačilo">
+            <button type="button" data-v="majica" aria-pressed="true">Majica</button>
+            <button type="button" data-v="dolga-majica" aria-pressed="false">Majica z dolgimi rokavi</button>
+            <button type="button" data-v="pulover" aria-pressed="false">Pulover</button>
+            <button type="button" data-v="kapuca" aria-pressed="false">Pulover s kapuco</button>
+          </div>
+          <div class="nl-shapes" id="txSide" aria-label="Stran">
+            <button type="button" data-v="front" aria-pressed="true">Spredaj</button>
+            <button type="button" data-v="back" aria-pressed="false">Zadaj</button>
+            <button type="button" data-v="left" aria-pressed="false">Levi rokav</button>
+            <button type="button" data-v="right" aria-pressed="false">Desni rokav</button>
+          </div>
           <div class="sz-top">
             <label class="btn ghost sz-up">Naloži motiv<input type="file" id="txFile" accept="image/png,image/jpeg,image/webp,.svg"></label>
             <span class="sz-fn" id="txFn">PNG s prozornim ozadjem je najboljši</span>
           </div>
-          <div class="tx-cols" id="txCols" aria-label="Barva puloverja"></div>
+          <div><div class="tx-lbl">Barva: <b id="txColName" style="color:var(--text)"></b></div><div class="tx-cols" id="txCols" aria-label="Barva oblačila"></div></div>
           <div class="sz-two">
             <div><div class="tx-lbl">Velikost</div><div class="tx-step"><button type="button" id="txSm" aria-label="Pomanjšaj">−</button><output id="txSo">20 cm</output><button type="button" id="txSp" aria-label="Povečaj">+</button></div></div>
             <div><div class="tx-lbl">Zasuk</div><div class="tx-step"><button type="button" id="txRm" aria-label="Zasukaj levo">−</button><output id="txRo">0°</output><button type="button" id="txRp" aria-label="Zasukaj desno">+</button></div></div>
           </div>
           <div class="tx-row">
             <button type="button" class="btn ghost" id="txCenter">Na sredino</button>
-            <a class="btn ghost" id="txDl" href="#" download="printex-pulover-dizajn.png" aria-disabled="true">Prenesi predogled</a>
+            <a class="btn ghost" id="txDl" href="#" download="printex-dizajn.png" aria-disabled="true">Prenesi predogled</a>
           </div>
           <div>
             <div class="tx-lbl">Velikosti in količina</div>
@@ -763,86 +775,111 @@ html.js-anim .strip .track{animation:none}
 })();
 </script>
 <script>
-/* ===== tekstil: oblikovalec na puloverju (fotografija img/pulover.webp) ===== */
+/* ===== tekstil: oblikovalec (fotografije v img/tekstil/, iz testne strani) ===== */
 (function(){
   var cv=document.getElementById('txCanvas');if(!cv)return;
   var g=function(i){return document.getElementById(i)},ctx=cv.getContext('2d');
   var hint=g('txHint'),fn=g('txFn'),dl=g('txDl');
-  var cols=[['naravna bela',''],['bela','#ffffff'],['siva','#9a9ca0'],['črna','#2a2a2a'],['temno modra','#27345a'],['rdeča','#b0333a'],['zelena','#3d6b48'],['bež','#d8c39f']];
-  var col=0,SZ=['XS','S','M','L','XL','2XL','3XL','4XL'];
-  var PXCM=7.9;                                  /* px na platnu za 1 cm */
-  var AREA={x:233,y:158,w:334,h:410};            /* polje za potisk (prsi) */
-  var garment=new Image(),tinted=document.createElement('canvas');tinted.width=tinted.height=800;
-  var dimg=null,name='',st={w:20,rot:0,x:AREA.x+AREA.w/2,y:AREA.y+AREA.h/2-40},drag=null;
-  function tint(){
-    var t=tinted.getContext('2d');t.clearRect(0,0,800,800);t.globalCompositeOperation='source-over';
+  var SETS={"majica":[["Absolute White","#ffffff"],["Ancient Pink","#b07873"],["Apple Green","#b5d334"],["Aqua","#3f8fc4"],["Army","#3f4a3a"],["Atoll Blue","#6cc3cc"],["Blue","#6d80ac"],["Bottle Green","#1b4a34"],["Burgundy","#5c1b2c"],["Candy Pink","#f3b9c7"],["Caribbean Blue","#3cb6ab"],["Chili Red","#7a1f1f"],["Chocolate","#2a1c14"],["Cream","#f1ecd2"],["Dark Grey","#55585a"],["Dark Khaki","#6b6b34"],["Dark Purple","#3a1f5c"],["Deep Black","#0a0a0a"],["Denim","#3e4d5e"],["Earth","#3a2a1e"],["Emerald","#2f8f6f"],["French Navy","#14213a"],["Fuchsia","#a3195b"],["Gold","#e7b512"],["Grey Melange","#b9b9b9"],["Hibiscus","#e0473f"],["Ice Blue","#a9bcc9"],["Kelly Green","#1f7a35"],["Khaki","#767c5e"],["Lemon","#f5e332"],["Light Grey","#b8b3a8"],["Light Purple","#7856a8"],["Mouse Grey","#4b4b52"],["Natural","#ede3ce"],["Off White","#f2ede1"],["Orange","#e2661c"],["Orchid Pink","#d97fa8"],["Petroleum Blue","#123a45"],["Pure Grey","#8b8f92"],["Red","#c81f2a"],["Royal Blue","#1f3f9e"],["Sage Green","#b7c4a3"],["Sand","#d9b98a"],["Sky Blue","#8fbde0"],["Tango Red","#9e1b23"],["Terracotta","#a2542f"],["Ultramarine","#17359e"],["Zinc","#6f716e"],["Ash","#e5e5e2"],["Navy","#131c2e"],["White","#f7f6f3"]],"pulover":[["Apple Green","#a8c9a3"],["Ash Heather","#dcdde0"],["Camel","#8a6a3f"],["Candyfloss","#de8b82"],["Caper Green","#7c7f68"],["Cherry Red","#cc2a2f"],["Chocolate","#3b2620"],["Dark Grey","#1c2128"],["Dark Khaki","#263323"],["Dark Mustard","#cc9a25"],["Dusty Purple","#a3818a"],["Earthy Green","#5f7a76"],["Emerald Green","#17635a"],["Fuchsia","#cc5fa0"],["Green Olive","#565941"],["Grey Camouflage","#b9bcbc"],["Hawaii Blue","#2f74a8"],["Ink Blue","#1c3450"],["Kelly Green","#1f7a4c"],["Light Royal Blue","#2d4ea3"],["Light Sand","#d8c8ab"],["Lime","#a3d66b"],["Moka Brown","#7a6a5c"],["Olive Camouflage","#5a5540"],["Orange","#e8621a"],["Orion Blue","#3d4c5e"],["Oxford Grey","#9a9a9a"],["Pale Pink","#f3d9dd"],["Peach","#c98a72"],["Pistachio","#a4ad84"],["Pumpkin","#d98a1f"],["Purple","#5c3d78"],["Red","#c31432"],["Sky Blue","#8fc1e8"],["Storm Grey","#3a3d3f"],["Straw Yellow","#ecd97a"],["Sweet Grey","#c6c6c8"],["Tropical Blue","#2e79ac"],["True Coral","#d97561"],["Wine","#5c1a2c"],["Yellow","#e8c33d"],["Black","#0c0c0c"],["Forest Green","#1c3d2a"],["Navy","#131c2e"],["White","#ffffff"]]};
+  var KINDS={majica:{label:'Majica',set:'majica'},'dolga-majica':{label:'Majica z dolgimi rokavi',set:'majica'},pulover:{label:'Pulover',set:'pulover'},kapuca:{label:'Pulover s kapuco',set:'pulover'}};
+  var SIDES={front:'spredaj',back:'zadaj',left:'levi rokav',right:'desni rokav'};
+  var SZ=['XS','S','M','L','XL','2XL','3XL','4XL'];
+  var PXCM=7.9;                                                   /* px na platnu za 1 cm */
+  function area(){return (side==='left'||side==='right')?{x:300,y:150,w:200,h:380}:{x:200,y:130,w:400,h:500}}
+  var kind='majica',side='front',colors={},cache={};
+  var garment=new Image(),name='';
+  /* motiv za vsako stran posebej */
+  var M={};Object.keys(SIDES).forEach(function(k){M[k]={img:null,name:'',w:20,rot:0,x:400,y:300}});
+  function defColor(set){var l=SETS[set];for(var i=0;i<l.length;i++)if(/^(White|Absolute White)$/.test(l[i][0]))return l[i];return l[0]}
+  function curColor(){return colors[kind]||(colors[kind]=defColor(KINDS[kind].set))}
+  function source(){
+    var hex=curColor()[1],key=kind+side+hex;if(cache[key])return cache[key];
+    if(!(garment.complete&&garment.naturalWidth))return null;
+    var c=document.createElement('canvas');c.width=c.height=800;var t=c.getContext('2d');
     t.drawImage(garment,0,0,800,800);
-    var c=cols[col][1];
-    if(c){
-      t.globalCompositeOperation='multiply';t.fillStyle=c;t.fillRect(0,0,800,800);
-      t.globalCompositeOperation='destination-in';t.drawImage(garment,0,0,800,800);
-      t.globalCompositeOperation='source-over';
-    }
+    t.globalCompositeOperation='multiply';t.fillStyle=hex;t.fillRect(0,0,800,800);
+    t.globalCompositeOperation='destination-in';t.drawImage(garment,0,0,800,800);
+    return cache[key]=c;
   }
-  function ext(){var w=st.w*PXCM;return {w:w,h:w*dimg.naturalHeight/dimg.naturalWidth}}
+  function ext(m){var w=m.w*PXCM;return {w:w,h:w*m.img.naturalHeight/m.img.naturalWidth}}
   function clamp(){
-    if(!dimg)return;var e=ext(),r=st.rot*Math.PI/180,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r));
-    var hw=Math.min((e.w*c+e.h*s)/2,AREA.w/2),hh=Math.min((e.w*s+e.h*c)/2,AREA.h/2);
-    st.x=Math.min(Math.max(st.x,AREA.x+hw),AREA.x+AREA.w-hw);
-    st.y=Math.min(Math.max(st.y,AREA.y+hh),AREA.y+AREA.h-hh);
+    var m=M[side];if(!m.img)return;var A=area(),e=ext(m),r=m.rot*Math.PI/180,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r));
+    var hw=Math.min((e.w*c+e.h*s)/2,A.w/2),hh=Math.min((e.w*s+e.h*c)/2,A.h/2);
+    m.x=Math.min(Math.max(m.x,A.x+hw),A.x+A.w-hw);m.y=Math.min(Math.max(m.y,A.y+hh),A.y+A.h-hh);
   }
+  function center(){var A=area(),m=M[side];m.x=A.x+A.w/2;m.y=A.y+(side==='left'||side==='right'?A.h*.3:A.h*.32)}
+  var drag=null;
   function render(forExport){
     ctx.clearRect(0,0,800,800);
     if(!forExport){ctx.fillStyle='#1a1917';ctx.fillRect(0,0,800,800)}
-    if(garment.complete&&garment.naturalWidth)ctx.drawImage(tinted,0,0);
-    if(dimg){
-      if(drag&&!forExport){ctx.save();ctx.setLineDash([8,6]);ctx.strokeStyle='rgba(94,200,193,.8)';ctx.lineWidth=2;ctx.strokeRect(AREA.x,AREA.y,AREA.w,AREA.h);ctx.restore()}
-      var e=ext();ctx.save();ctx.translate(st.x,st.y);ctx.rotate(st.rot*Math.PI/180);ctx.drawImage(dimg,-e.w/2,-e.h/2,e.w,e.h);ctx.restore();
-    }else if(!forExport){
-      ctx.save();ctx.font='900 34px Unbounded, Arial';ctx.textAlign='center';ctx.fillStyle='#5ec8c1';ctx.globalAlpha=.9;
-      ctx.fillText('VAŠ MOTIV',400,330);ctx.restore();
+    var src=source();if(src)ctx.drawImage(src,0,0);
+    var m=M[side];
+    if(m.img){
+      if(drag&&!forExport){var A=area();ctx.save();ctx.setLineDash([8,6]);ctx.strokeStyle='rgba(94,200,193,.85)';ctx.lineWidth=2;ctx.strokeRect(A.x,A.y,A.w,A.h);ctx.restore()}
+      var e=ext(m);ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.rot*Math.PI/180);ctx.drawImage(m.img,-e.w/2,-e.h/2,e.w,e.h);ctx.restore();
+    }else if(!forExport&&side==='front'&&!M.back.img&&!M.left.img&&!M.right.img){
+      ctx.save();ctx.font='900 30px Unbounded, Arial';ctx.textAlign='center';ctx.fillStyle='#5ec8c1';ctx.fillText('VAŠ MOTIV',400,300);ctx.restore();
     }
-    g('txSo').textContent=st.w+' cm';g('txRo').textContent=st.rot+'°';
+    g('txSo').textContent=m.w+' cm';g('txRo').textContent=m.rot+'°';
+    fn.textContent=m.name||'PNG s prozornim ozadjem je najboljši';
+    dl.setAttribute('aria-disabled',m.img?'false':'true');
+    g('txColName').textContent=curColor()[0];
   }
-  garment.onload=function(){tint();render()};garment.src='img/pulover.webp';
-  cols.forEach(function(c,i){
-    var b=document.createElement('button');b.type='button';b.style.background=c[1]||'#ece8df';b.title=c[0];b.setAttribute('aria-label',c[0]);
-    b.setAttribute('aria-pressed',i===0?'true':'false');
-    b.addEventListener('click',function(){col=i;[].forEach.call(g('txCols').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});tint();render()});
-    g('txCols').appendChild(b);
-  });
+  function load(){garment=new Image();garment.onload=function(){render()};garment.src='img/tekstil/'+kind+'-'+side+'.webp';render()}
+  function group(id,cb){
+    [].forEach.call(g(id).querySelectorAll('button'),function(b){
+      b.addEventListener('click',function(){
+        [].forEach.call(g(id).querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+        cb(b.getAttribute('data-v'));
+      });
+    });
+  }
+  function swatches(){
+    var box=g('txCols');box.innerHTML='';var cur=curColor();
+    SETS[KINDS[kind].set].forEach(function(c){
+      var b=document.createElement('button');b.type='button';b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]);
+      b.setAttribute('aria-pressed',c[1]===cur[1]&&c[0]===cur[0]?'true':'false');
+      b.addEventListener('click',function(){colors[kind]=c;[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()});
+      box.appendChild(b);
+    });
+  }
+  group('txKind',function(v){kind=v;swatches();load()});
+  group('txSide',function(v){side=v;if(!M[side].img)center();load()});
   SZ.forEach(function(z){var l=document.createElement('label');l.innerHTML=z+'<input type="number" min="0" inputmode="numeric" placeholder="0" data-s="'+z+'">';g('txSizes').appendChild(l)});
   function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*800/r.height}}
-  cv.addEventListener('pointerdown',function(e){if(!dimg)return;var p=pos(e);drag={dx:p.x-st.x,dy:p.y-st.y};cv.classList.add('drag');try{cv.setPointerCapture(e.pointerId)}catch(_){}render()});
-  cv.addEventListener('pointermove',function(e){if(!drag)return;var p=pos(e);st.x=p.x-drag.dx;st.y=p.y-drag.dy;clamp();render()});
+  cv.addEventListener('pointerdown',function(e){var m=M[side];if(!m.img)return;var p=pos(e);drag={dx:p.x-m.x,dy:p.y-m.y};cv.classList.add('drag');try{cv.setPointerCapture(e.pointerId)}catch(_){}render()});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var m=M[side],p=pos(e);m.x=p.x-drag.dx;m.y=p.y-drag.dy;clamp();render()});
   function end(){if(!drag)return;drag=null;cv.classList.remove('drag');render()}
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  function step(id,f){g(id).addEventListener('click',function(){f();clamp();render()})}
-  step('txSp',function(){st.w=Math.min(40,st.w+1)});step('txSm',function(){st.w=Math.max(3,st.w-1)});
-  step('txRp',function(){st.rot=(st.rot+5)%360});step('txRm',function(){st.rot=(st.rot-5+360)%360});
-  step('txCenter',function(){st.x=AREA.x+AREA.w/2;st.y=AREA.y+AREA.h/2-40});
+  function step(id,f){g(id).addEventListener('click',function(){f(M[side]);clamp();render()})}
+  step('txSp',function(m){m.w=Math.min(40,m.w+1)});step('txSm',function(m){m.w=Math.max(3,m.w-1)});
+  step('txRp',function(m){m.rot=(m.rot+5)%360});step('txRm',function(m){m.rot=(m.rot-5+360)%360});
+  step('txCenter',function(){center()});
   g('txFile').addEventListener('change',function(){
-    var f=this.files&&this.files[0];if(!f)return;
+    var f=this.files&&this.files[0],inp=this;if(!f)return;
     var r=new FileReader();
     r.onload=function(){var im=new Image();
-      im.onload=function(){dimg=im;name=f.name;st.rot=0;st.x=AREA.x+AREA.w/2;st.y=AREA.y+AREA.h/2-40;
-        var maxW=Math.floor(Math.min(AREA.w,AREA.h*im.naturalWidth/im.naturalHeight)/PXCM);st.w=Math.max(5,Math.min(25,maxW));
-        fn.textContent=f.name;hint.textContent='Povlecite motiv po puloverju, da ga premaknete.';dl.setAttribute('aria-disabled','false');clamp();render()};
+      im.onload=function(){var m=M[side],A=area();m.img=im;m.name=f.name;m.rot=0;center();
+        var maxW=Math.floor(Math.min(A.w,A.h*im.naturalWidth/im.naturalHeight)/PXCM);m.w=Math.max(4,Math.min(side==='front'||side==='back'?25:8,maxW));
+        hint.textContent='Povlecite motiv po oblačilu, da ga premaknete.';clamp();render();inp.value=''};
       im.onerror=function(){fn.textContent='Te slike ni mogoče odpreti. Poskusite PNG ali JPG.'};
       im.src=r.result};
     r.readAsDataURL(f);
   });
   dl.addEventListener('click',function(e){
-    if(!dimg){e.preventDefault();return}
+    if(!M[side].img){e.preventDefault();return}
+    dl.download='printex-'+kind+'-'+SIDES[side].replace(' ','-')+'.png';
     render(true);try{dl.href=cv.toDataURL('image/png')}catch(_){e.preventDefault()}render();
   });
   g('txSend').addEventListener('click',function(){
     var o=g('opis');if(!o)return;
     var sz=[],tot=0;[].forEach.call(g('txSizes').querySelectorAll('input'),function(i){var n=parseInt(i.value,10);if(n>0){sz.push(i.getAttribute('data-s')+' × '+n);tot+=n}});
-    var t='Tisk na tekstil: pulover, barva '+cols[col][0]+'.'+(name?'\nMotiv: '+name+', širina '+st.w+' cm'+(st.rot?', zasuk '+st.rot+'°':'')+' (pošljem po e-pošti).':'');
+    var t='Tisk na tekstil: '+KINDS[kind].label+', barva '+curColor()[0]+'.';
+    Object.keys(SIDES).forEach(function(k){var m=M[k];if(m.img)t+='\nMotiv '+SIDES[k]+': '+m.name+', širina '+m.w+' cm'+(m.rot?', zasuk '+m.rot+'°':'')+' (pošljem po e-pošti).'});
     t+='\nVelikosti: '+(sz.length?sz.join(', ')+' (skupaj '+tot+' kos)':'še ne vem');
     o.value=o.value?t+'\n'+o.value:t;
   });
+  center();swatches();load();
 })();
 </script>
 <script>
