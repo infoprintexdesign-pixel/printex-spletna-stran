@@ -194,6 +194,32 @@ section{padding:96px 0}
 .sz-lock input{width:18px;height:18px;padding:0;accent-color:var(--teal)}
 .sz-info{color:var(--text);font-weight:700;margin:0}
 .sz-note{color:var(--muted);font-size:13px;margin:0}
+/* ===== nalepke: lasten dizajn ===== */
+.nl-stage{position:relative;aspect-ratio:4/3;background:#ffffff}
+.nl-stage .sz-dw,.nl-stage .sz-dh{color:#100f0d}
+.nl-stage .sz-dw{border-bottom-color:var(--teal)}.nl-stage .sz-dh{border-right-color:var(--teal)}
+.nl-st{position:absolute;display:grid;place-items:center;transition:all .25s}
+.nl-st::after{content:"";position:absolute;inset:-7px;border:1.5px dashed #100f0d;border-radius:inherit;pointer-events:none}
+.nl-st.sh-rect{background:#100f0d;border-radius:8%}
+.nl-st.sh-rect::after{border-radius:10%}
+.nl-st.sh-circle{background:#100f0d;border-radius:50%}
+.nl-st.sh-circle img{border-radius:50%}
+.nl-st.sh-circle::after{border-radius:50%}
+.nl-st.sh-cut{background:none}
+.nl-st.sh-cut::after{display:none}
+.nl-st img{width:100%;height:100%;object-fit:contain;display:block}
+.nl-st.sh-rect img{border-radius:8%}
+.nl-st.sh-circle img{object-fit:cover}
+.nl-st.sh-cut img{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(1px 0 0 #100f0d) drop-shadow(-1px 0 0 #100f0d) drop-shadow(0 1px 0 #100f0d) drop-shadow(0 -1px 0 #100f0d)}
+.nl-st img[hidden]{display:none}
+.nl-st:has(img:not([hidden])){background:#fff}
+.nl-st.sh-cut:has(img:not([hidden])){background:none}
+.nl-ph{display:grid;justify-items:center;gap:.3em;text-align:center;padding:6%}
+.nl-ph b{font-family:var(--display);font-weight:900;color:var(--teal);line-height:1}
+.nl-ph small{color:#fff;font-size:.32em;white-space:nowrap}
+.nl-shapes{display:flex;flex-wrap:wrap;gap:8px}
+.nl-shapes button{font:inherit;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.nl-shapes button[aria-pressed="true"]{border-color:var(--teal);color:var(--text);background:rgba(94,200,193,.1)}
 .sz .btn{justify-self:start}
 
 /* tabela */
@@ -403,24 +429,35 @@ html.js-anim .strip .track{animation:none}
         <p class="note">Natisnemo tudi samo nekaj kosov. Pri večjih količinah je cena na kos nižja.</p>
         <div class="btns"><a class="btn primary" href="#kontakt">Pošlji povpraševanje <span class="arr">→</span></a></div>
       </div>
-      <div class="visual">
+      <div class="visual sz nl">
         <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
-        <div class="art"><svg viewBox="0 0 400 300" aria-hidden="true">
-          <rect width="400" height="300" fill="#1a1917"/>
-          <rect x="70" y="30" width="260" height="240" rx="6" fill="#ffffff"/>
-          <g fill="none" stroke="#100f0d" stroke-width="1.2" stroke-dasharray="4 3">
-            <circle cx="140" cy="100" r="46"/><rect x="200" y="56" width="104" height="88" rx="18"/>
-            <path d="M96 172 h96 l14 30 l-14 30 h-96 l-14 -30 z"/><circle cx="262" cy="206" r="42"/>
-          </g>
-          <circle cx="140" cy="100" r="38" fill="#5ec8c1"/>
-          <text x="140" y="106" text-anchor="middle" font-family="Unbounded, Arial" font-weight="900" font-size="15" fill="#100f0d">LOGO</text>
-          <rect x="207" y="63" width="90" height="74" rx="13" fill="#100f0d"/>
-          <text x="252" y="106" text-anchor="middle" font-family="Unbounded, Arial" font-weight="900" font-size="15" fill="#5ec8c1">#194</text>
-          <path d="M100 179 h88 l11 23 l-11 23 h-88 l-11 -23 z" fill="#100f0d"/>
-          <text x="144" y="207" text-anchor="middle" font-family="Unbounded, Arial" font-weight="700" font-size="13" fill="#ffffff">DOMAČE</text>
-          <circle cx="262" cy="206" r="35" fill="#5ec8c1"/>
-          <text x="262" y="212" text-anchor="middle" font-family="Unbounded, Arial" font-weight="900" font-size="14" fill="#100f0d">KROS</text>
-        </svg></div>
+        <div class="art nl-stage" id="nlStage" aria-label="Predogled nalepke">
+          <div class="nl-st sh-rect" id="nlSt">
+            <span class="sz-dw" id="nlDw">10 cm</span><span class="sz-dh" id="nlDh">10 cm</span>
+            <img id="nlImg" alt="Vaš dizajn" hidden>
+            <div class="nl-ph" id="nlPh"><b>LOGO</b><small>vaš dizajn tukaj</small></div>
+          </div>
+        </div>
+        <div class="sz-ctl">
+          <div class="sz-top">
+            <label class="btn ghost sz-up">Naloži svoj dizajn<input type="file" id="nlFile" accept="image/*,.svg"></label>
+            <span class="sz-fn" id="nlFn">PNG, JPG ali SVG</span>
+          </div>
+          <div class="nl-shapes" role="radiogroup" aria-label="Oblika nalepke">
+            <button type="button" data-sh="rect" aria-pressed="true">Pravokotna</button>
+            <button type="button" data-sh="circle" aria-pressed="false">Okrogla</button>
+            <button type="button" data-sh="cut" aria-pressed="false">Po obliki</button>
+          </div>
+          <div class="sz-two">
+            <label for="nlW">Širina (cm)<input id="nlW" type="number" inputmode="decimal" min="1" max="100" value="10"></label>
+            <label for="nlH">Višina (cm)<input id="nlH" type="number" inputmode="decimal" min="1" max="100" value="10"></label>
+          </div>
+          <label for="nlR" class="sz-range">Velikost<input id="nlR" type="range" min="2" max="60" step="0.5" value="10"></label>
+          <label class="sz-lock"><input type="checkbox" id="nlLock" checked> Ohrani razmerje dizajna</label>
+          <label for="nlQ" style="max-width:12em">Količina (kosov)<input id="nlQ" type="number" inputmode="numeric" min="1" value="50"></label>
+          <a class="btn primary" id="nlSend" href="#kontakt">Pošlji povpraševanje za te nalepke <span class="arr">→</span></a>
+          <p class="sz-note">Dizajn vidite samo vi, ostane v vašem brskalniku. Datoteko nam po povpraševanju pošljite na info@printexdesign.si. »Po obliki« pomeni, da nalepko izrežemo po robu vašega dizajna (najbolje deluje PNG s prozornim ozadjem).</p>
+        </div>
       </div>
     </div>
   </section>
@@ -685,6 +722,63 @@ html.js-anim .strip .track{animation:none}
     var out=document.getElementById('copied'),fail=function(){out.textContent='Kopiranje ni uspelo. Označite besedilo in ga kopirajte ročno.'};
     try{navigator.clipboard.writeText(msg.textContent).then(function(){out.textContent='Kopirano.'},fail)}catch(e){fail()}
   });
+})();
+</script>
+<script>
+/* ===== nalepke: lasten dizajn ===== */
+(function(){
+  var st=document.getElementById('nlStage');if(!st)return;
+  var g=function(i){return document.getElementById(i)};
+  var el=g('nlSt'),img=g('nlImg'),ph=g('nlPh'),W=g('nlW'),H=g('nlH'),R=g('nlR'),lock=g('nlLock'),Q=g('nlQ'),fn=g('nlFn'),file=g('nlFile'),name='',ratio=1,shape='rect';
+  var names={rect:'pravokotna',circle:'okrogla',cut:'izrezana po obliki'};
+  function num(e){var n=parseFloat(String(e.value).replace(',','.'));return n>0?Math.min(n,100):0}
+  function fmt(n){return String(Math.round(n*10)/10).replace('.',',')}
+  function draw(){
+    var w=num(W)||1,h=num(H)||1,sw=st.clientWidth,sh=st.clientHeight;
+    var padL=66,padT=44,padR=22,padB=22,aw=sw-padL-padR,ah=sh-padT-padB,k=Math.min(aw/w,ah/h),pw=w*k,phh=h*k;
+    el.style.width=pw+'px';el.style.height=phh+'px';el.style.left=(padL+(aw-pw)/2)+'px';el.style.top=(padT+(ah-phh)/2)+'px';
+    ph.style.fontSize=Math.max(8,Math.min(pw/5,phh/3))+'px';
+    g('nlDw').textContent=fmt(w)+' cm';g('nlDh').textContent=fmt(h)+' cm';
+    if(document.activeElement!==R)R.value=Math.min(60,w);
+  }
+  function setH(){H.value=Math.round(num(W)/ratio*10)/10}
+  function setW(){W.value=Math.round(num(H)*ratio*10)/10}
+  R.addEventListener('input',function(){W.value=R.value;if(lock.checked||shape==='circle')setH();draw()});
+  W.addEventListener('input',function(){if((lock.checked||shape==='circle')&&num(W))setH();draw()});
+  H.addEventListener('input',function(){if((lock.checked||shape==='circle')&&num(H))setW();draw()});
+  lock.addEventListener('change',function(){if(lock.checked&&num(W)&&num(H))ratio=num(W)/num(H)});
+  var imgRatio=1;
+  [].forEach.call(document.querySelectorAll('.nl-shapes button'),function(b){
+    b.addEventListener('click',function(){
+      shape=b.getAttribute('data-sh');
+      [].forEach.call(document.querySelectorAll('.nl-shapes button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      el.className='nl-st sh-'+shape;
+      if(shape==='circle'){ratio=1;H.value=W.value}else{ratio=imgRatio;if(lock.checked)setH()}
+      draw();
+    });
+  });
+  file.addEventListener('change',function(){
+    var f=file.files&&file.files[0];if(!f)return;
+    if(!/^image\//.test(f.type)&&!/\.svg$/i.test(f.name)){fn.textContent='Izberite sliko (PNG, JPG ali SVG).';return}
+    var r=new FileReader();
+    r.onload=function(){
+      img.onload=function(){
+        if(img.naturalWidth&&img.naturalHeight){imgRatio=img.naturalWidth/img.naturalHeight;if(shape!=='circle'){ratio=imgRatio;lock.checked=true;setH()}}
+        img.hidden=false;ph.style.display='none';name=f.name;fn.textContent=f.name;draw();
+      };
+      img.src=r.result;
+    };
+    r.readAsDataURL(f);
+  });
+  g('nlSend').addEventListener('click',function(){
+    var o=g('opis');if(!o)return;
+    var t='Nalepke ('+names[shape]+'), velikost '+fmt(num(W))+' × '+fmt(num(H))+' cm, količina: '+(parseInt(Q.value,10)||'?')+' kos'+(name?'. Dizajn: '+name+' (pošljem po e-pošti)':'')+'.';
+    o.value=o.value?t+'\n'+o.value:t;
+  });
+  window.addEventListener('resize',draw);
+  new MutationObserver(draw).observe(document.querySelector('[data-view="nalepke"]'),{attributes:true});
+  window.addEventListener('hashchange',function(){setTimeout(draw,50)});
+  draw();
 })();
 </script>
 <script>
