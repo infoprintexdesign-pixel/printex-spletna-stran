@@ -218,6 +218,25 @@ section{padding:96px 0}
 .nl-ph b{font-family:var(--display);font-weight:900;color:var(--teal);line-height:1}
 .nl-ph small{color:#fff;font-size:.32em;white-space:nowrap}
 .nl-shapes{display:flex;flex-wrap:wrap;gap:8px}
+/* ===== tekstil: lasten motiv ===== */
+.tx-stage{position:relative;aspect-ratio:400/460;background:#1a1917;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tx-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.tx-area{position:absolute;border:1px dashed rgba(94,200,193,.55);pointer-events:none;opacity:0;transition:opacity .2s}
+.tx-stage.has .tx-area,.tx-stage.drag .tx-area{opacity:1}
+.tx-img{position:absolute;cursor:grab;touch-action:none;max-width:none}
+.tx-img[hidden]{display:none}
+.tx-stage.drag .tx-img{cursor:grabbing}
+.tx-ph{position:absolute;left:0;right:0;top:44%;text-align:center;font-family:var(--display);font-weight:900;font-size:clamp(14px,4.5vw,22px);color:var(--teal);pointer-events:none}
+.tx-cols{display:flex;flex-wrap:wrap;gap:10px}
+.tx-cols button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.tx-cols button[aria-pressed="true"]{outline:2px solid var(--teal);outline-offset:3px}
+.tx-rm{font:inherit;font-size:14px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.tx-lbl{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:8px}
+.tx-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tx-sizes label{gap:4px;font-size:13px;text-align:center}
+.tx-sizes input{padding:10px 6px;text-align:center}
+.sz-range span{display:block}
+.sz-range b{color:var(--text)}
 .nl-shapes button{font:inherit;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
 .nl-shapes button[aria-pressed="true"]{border-color:var(--teal);color:var(--text);background:rgba(94,200,193,.1)}
 .sz .btn{justify-self:start}
@@ -575,16 +594,39 @@ html.js-anim .strip .track{animation:none}
         <p class="note">Natisnemo tudi samo en kos. Pri večjih količinah je cena na kos nižja.</p>
         <div class="btns"><a class="btn primary" href="#kontakt">Pošlji motiv <span class="arr">→</span></a></div>
       </div>
-      <div class="visual">
+      <div class="visual sz tx">
         <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
-        <div class="art"><svg viewBox="0 0 400 300" aria-hidden="true">
-          <rect width="400" height="300" fill="#1a1917"/>
-          <path d="M150 50 L110 70 L70 115 L105 140 L125 120 V255 H275 V120 L295 140 L330 115 L290 70 L250 50 Q200 80 150 50 Z" fill="#ffffff"/>
-          <circle cx="188" cy="150" r="30" fill="#5ec8c1" style="mix-blend-mode:multiply"/>
-          <circle cx="212" cy="150" r="30" fill="#5ec8c1" style="mix-blend-mode:multiply"/>
-          <circle cx="200" cy="170" r="30" fill="#5ec8c1" style="mix-blend-mode:multiply"/>
-          <text x="200" y="232" text-anchor="middle" font-family="Unbounded, Arial" font-weight="900" font-size="16" fill="#100f0d">VAŠ MOTIV</text>
-        </svg></div>
+        <div class="art tx-stage" id="txStage" aria-label="Predogled oblačila z vašim motivom">
+          <svg viewBox="0 -20 400 460" id="txSvg" aria-hidden="true"></svg>
+          <div class="tx-area" id="txArea"></div>
+          <img id="txImg" class="tx-img" alt="Vaš motiv" hidden draggable="false">
+          <div class="tx-ph" id="txPh">VAŠ MOTIV</div>
+        </div>
+        <div class="sz-ctl">
+          <div class="nl-shapes" id="txKind" aria-label="Oblačilo">
+            <button type="button" data-v="majica" aria-pressed="true">Majica</button>
+            <button type="button" data-v="pulover" aria-pressed="false">Pulover</button>
+            <button type="button" data-v="kapuca" aria-pressed="false">Pulover s kapuco</button>
+          </div>
+          <div class="nl-shapes" id="txSide" aria-label="Stran">
+            <button type="button" data-v="spredaj" aria-pressed="true">Spredaj</button>
+            <button type="button" data-v="zadaj" aria-pressed="false">Zadaj</button>
+          </div>
+          <div class="tx-cols" id="txCols" aria-label="Barva oblačila"></div>
+          <div class="sz-top">
+            <label class="btn ghost sz-up">Naloži motiv<input type="file" id="txFile" accept="image/*,.svg"></label>
+            <button type="button" class="tx-rm" id="txRm" hidden>Odstrani</button>
+            <span class="sz-fn" id="txFn">PNG s prozornim ozadjem je najboljši</span>
+          </div>
+          <label for="txR" class="sz-range"><span>Širina motiva: <b id="txWv">25 cm</b></span><input id="txR" type="range" min="5" max="35" step="1" value="25"></label>
+          <p class="sz-note" style="margin-top:-6px">Motiv lahko s prstom ali miško premaknete na želeno mesto.</p>
+          <div>
+            <div class="tx-lbl">Velikosti in količina</div>
+            <div class="tx-sizes" id="txSizes"></div>
+          </div>
+          <a class="btn primary" id="txSend" href="#kontakt">Pošlji povpraševanje <span class="arr">→</span></a>
+          <p class="sz-note">Motiv vidite samo vi, ostane v vašem brskalniku. Datoteko nam po povpraševanju pošljite na info@printexdesign.si.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -722,6 +764,133 @@ html.js-anim .strip .track{animation:none}
     var out=document.getElementById('copied'),fail=function(){out.textContent='Kopiranje ni uspelo. Označite besedilo in ga kopirajte ročno.'};
     try{navigator.clipboard.writeText(msg.textContent).then(function(){out.textContent='Kopirano.'},fail)}catch(e){fail()}
   });
+})();
+</script>
+<script>
+/* ===== tekstil: lasten motiv na oblačilu ===== */
+(function(){
+  var st=document.getElementById('txStage');if(!st)return;
+  var g=function(i){return document.getElementById(i)};
+  var svg=g('txSvg'),area=g('txArea'),img=g('txImg'),ph=g('txPh'),R=g('txR'),fn=g('txFn'),rm=g('txRm');
+  var kind='majica',side='spredaj',col=0;
+  var cols=[['bela','#f2f1ee'],['črna','#1c1c1c'],['siva','#8e9094'],['temno modra','#1f2a44'],['rdeča','#a8262d'],['zelena','#2f5a3a'],['bež','#d9c8aa']];
+  var SZ=['XS','S','M','L','XL','2XL','3XL','4XL'];
+  /* motiv za vsako stran posebej; enote = koordinate SVG (4 enote = 1 cm) */
+  var d={spredaj:{src:'',name:'',w:25,x:200,y:125,r:1},zadaj:{src:'',name:'',w:28,x:200,y:105,r:1}};
+  var U=4;
+  function body(){
+    var neck=side==='spredaj'?'Q200 88 140 40':'Q200 58 140 40';
+    if(kind==='majica')return '<path d="M140 40 L95 58 L40 120 L82 160 L110 133 V412 H290 V133 L318 160 L360 120 L305 58 L260 40 '+neck+' Z"/>';
+    return '<path d="M140 40 L95 58 Q68 80 58 150 L38 352 L84 360 L110 175 V400 H290 V175 L316 360 L362 352 L342 150 Q332 80 305 58 L260 40 '+neck+' Z"/>'+
+      '<path d="M110 398 H290 V418 H110 Z" opacity=".9"/><path d="M38 350 L84 358 L82 376 L36 368 Z"/><path d="M362 350 L316 358 L318 376 L364 368 Z"/>';
+  }
+  function draw(){
+    var c=cols[col][1],dark=['#1c1c1c','#1f2a44','#2f5a3a','#a8262d'].indexOf(c)>-1;
+    var line=dark?'rgba(255,255,255,.14)':'rgba(0,0,0,.22)',h='';
+    if(kind==='kapuca'){
+      h+='<path d="M134 46 Q118 -14 200 -18 Q282 -14 266 46 Q200 92 134 46 Z" fill="'+c+'" stroke="'+line+'" stroke-width="2"/>';
+    }
+    h+='<g fill="'+c+'" stroke="'+line+'" stroke-width="2" stroke-linejoin="round">'+body()+'</g>';
+    if(kind!=='majica'||side==='spredaj'||true){
+      h+='<path d="'+(side==='spredaj'?'M140 40 Q200 88 260 40':'M140 40 Q200 58 260 40')+'" fill="none" stroke="'+line+'" stroke-width="'+(kind==='majica'?7:9)+'"/>';
+    }
+    if(kind==='kapuca'){
+      if(side==='spredaj'){
+        h+='<path d="M156 44 Q200 108 244 44 Q232 4 200 2 Q168 4 156 44 Z" fill="rgba(0,0,0,.28)"/>';
+        h+='<path d="M186 80 V140 M214 80 V140" stroke="'+(dark?'#ddd':'#fff')+'" stroke-width="3" stroke-linecap="round" opacity=".85"/>';
+        h+='<path d="M140 300 H260 L282 370 H118 Z" fill="none" stroke="'+line+'" stroke-width="2"/>';
+      }else{
+        h+='<path d="M200 -18 V60" stroke="'+line+'" stroke-width="2"/>';
+      }
+    }
+    svg.innerHTML=h;
+    /* polje za potisk */
+    var A=printArea();
+    place(area,A.x,A.y,A.w,A.h);
+    var m=d[side];
+    if(m.src){
+      img.hidden=false;ph.style.display='none';st.classList.add('has');
+      if(img.getAttribute('src')!==m.src)img.src=m.src;
+      var w=m.w*U,hh=w/m.r;
+      place(img,m.x-w/2,m.y,w,hh);
+      fn.textContent=m.name;rm.hidden=false;
+    }else{
+      img.hidden=true;ph.style.display='';st.classList.remove('has');
+      fn.textContent='PNG s prozornim ozadjem je najboljši';rm.hidden=true;
+    }
+    R.value=m.w;g('txWv').textContent=m.w+' cm';
+  }
+  function printArea(){
+    if(side==='zadaj')return {x:130,y:85,w:140,h:250};
+    return kind==='kapuca'?{x:130,y:110,w:140,h:185}:{x:130,y:100,w:140,h:240};
+  }
+  function place(el,x,y,w,h){
+    el.style.left=(x/400*100)+'%';el.style.top=((y+20)/460*100)+'%';
+    el.style.width=(w/400*100)+'%';el.style.height=(h/460*100)+'%';
+  }
+  function pick(groupId,cb){
+    [].forEach.call(g(groupId).querySelectorAll('button'),function(b){
+      b.addEventListener('click',function(){
+        [].forEach.call(g(groupId).querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+        cb(b.getAttribute('data-v'));draw();
+      });
+    });
+  }
+  pick('txKind',function(v){kind=v});
+  pick('txSide',function(v){side=v});
+  cols.forEach(function(c,i){
+    var b=document.createElement('button');b.type='button';b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]);
+    b.setAttribute('aria-pressed',i===0?'true':'false');
+    b.addEventListener('click',function(){col=i;[].forEach.call(g('txCols').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw()});
+    g('txCols').appendChild(b);
+  });
+  SZ.forEach(function(z){
+    var l=document.createElement('label');l.innerHTML=z+'<input type="number" min="0" inputmode="numeric" placeholder="0" data-s="'+z+'">';g('txSizes').appendChild(l);
+  });
+  function clamp(m){
+    var A=printArea(),w=m.w*U,h=w/m.r;
+    m.x=Math.min(Math.max(m.x,A.x+w/2-10),A.x+A.w-w/2+10);
+    m.y=Math.min(Math.max(m.y,A.y-10),A.y+A.h-h+10);
+  }
+  R.addEventListener('input',function(){var m=d[side];m.w=+R.value;clamp(m);draw()});
+  g('txFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0],inp=this;if(!f)return;
+    if(!/^image\//.test(f.type)&&!/\.svg$/i.test(f.name)){fn.textContent='Izberite sliko (PNG, JPG ali SVG).';return}
+    var r=new FileReader();
+    r.onload=function(){
+      var t=new Image();
+      t.onload=function(){
+        var m=d[side];m.src=r.result;m.name=f.name;m.r=(t.naturalWidth&&t.naturalHeight)?t.naturalWidth/t.naturalHeight:1;
+        var A=printArea();if(m.w*U/m.r>A.h)m.w=Math.max(5,Math.floor(A.h*m.r/U));
+        m.x=200;m.y=A.y+6;clamp(m);draw();inp.value='';
+      };
+      t.src=r.result;
+    };
+    r.readAsDataURL(f);
+  });
+  rm.addEventListener('click',function(){d[side].src='';d[side].name='';draw()});
+  /* premikanje motiva */
+  var drag=null;
+  img.addEventListener('pointerdown',function(e){
+    e.preventDefault();var m=d[side];drag={px:e.clientX,py:e.clientY,x:m.x,y:m.y,k:400/st.clientWidth};
+    st.classList.add('drag');try{img.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  img.addEventListener('pointermove',function(e){
+    if(!drag)return;var m=d[side];
+    m.x=drag.x+(e.clientX-drag.px)*drag.k;m.y=drag.y+(e.clientY-drag.py)*drag.k;clamp(m);draw();
+  });
+  function end(){drag=null;st.classList.remove('drag')}
+  img.addEventListener('pointerup',end);img.addEventListener('pointercancel',end);
+  g('txSend').addEventListener('click',function(){
+    var o=g('opis');if(!o)return;
+    var names={majica:'Majica',pulover:'Pulover',kapuca:'Pulover s kapuco'};
+    var sz=[],tot=0;[].forEach.call(g('txSizes').querySelectorAll('input'),function(i){var n=parseInt(i.value,10);if(n>0){sz.push(i.getAttribute('data-s')+' × '+n);tot+=n}});
+    var t='Tisk na tekstil: '+names[kind]+', barva '+cols[col][0]+'.';
+    ['spredaj','zadaj'].forEach(function(k){var m=d[k];if(m.src)t+='\nMotiv '+k+': '+m.name+', širina '+m.w+' cm (pošljem po e-pošti).'});
+    t+='\nVelikosti: '+(sz.length?sz.join(', ')+' (skupaj '+tot+' kos)':'še ne vem');
+    o.value=o.value?t+'\n'+o.value:t;
+  });
+  draw();
 })();
 </script>
 <script>
