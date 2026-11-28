@@ -173,8 +173,7 @@ section{padding:96px 0}
 .visual svg{display:block;width:100%;height:auto}
 /* ===== table: predogled z lastnim dizajnom ===== */
 .sz-stage{position:relative;aspect-ratio:4/3;background:linear-gradient(#1a1917,#141311)}
-.sz-floor{position:absolute;left:0;right:0;bottom:0;height:7%;background:#0c0b0a;border-top:1px solid var(--line)}
-.sz-door{position:absolute;bottom:7%;border:1px solid var(--line);border-bottom:0;background:rgba(255,255,255,.02);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:11px;line-height:1.3;opacity:.8}
+.sz-range input{padding:0;border:0;background:none;accent-color:var(--teal);height:28px}
 .sz-sign{position:absolute;display:grid;place-items:center;background:var(--bg);border:1px solid #3a3935;box-shadow:0 14px 30px -12px rgba(0,0,0,.8);transition:all .25s}
 .sz-sign img{width:100%;height:100%;object-fit:contain;display:block}
 .sz-sign img[hidden]{display:none}
@@ -182,7 +181,7 @@ section{padding:96px 0}
 .sz-ph b{font-family:var(--display);font-weight:900;line-height:1;text-shadow:-2px 1px 0 rgba(94,200,193,.8),2px -1px 0 rgba(94,200,193,.8);white-space:nowrap}
 .sz-ph i{display:block;width:36%;height:3px;background:var(--teal)}
 .sz-ph small{color:var(--muted);font-size:.42em;white-space:nowrap}
-.sz-dw,.sz-dh{position:absolute;font-size:11px;font-weight:700;color:var(--teal);white-space:nowrap}
+.sz-dw,.sz-dh{position:absolute;font-size:13px;font-weight:700;color:var(--teal);white-space:nowrap}
 .sz-dw{left:0;right:0;bottom:100%;text-align:center;padding-bottom:4px;border-bottom:1px solid var(--teal);margin-bottom:5px}
 .sz-dh{right:100%;top:0;bottom:0;display:flex;align-items:center;padding-right:5px;margin-right:5px;border-right:1px solid var(--teal)}
 .sz-ctl{display:grid;gap:16px;margin-top:22px}
@@ -453,8 +452,6 @@ html.js-anim .strip .track{animation:none}
       <div class="visual sz">
         <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
         <div class="art sz-stage" id="szStage" aria-label="Predogled table na steni">
-          <div class="sz-floor"></div>
-          <div class="sz-door" id="szDoor"><span>vrata<br>90 × 200 cm</span></div>
           <div class="sz-sign" id="szSign">
             <span class="sz-dw" id="szDw">80 cm</span><span class="sz-dh" id="szDh">50 cm</span>
             <img id="szImg" alt="Vaš dizajn" hidden>
@@ -470,6 +467,7 @@ html.js-anim .strip .track{animation:none}
             <label for="szW">Širina (cm)<input id="szW" type="number" inputmode="numeric" min="5" max="1000" value="80"></label>
             <label for="szH">Višina (cm)<input id="szH" type="number" inputmode="numeric" min="5" max="1000" value="50"></label>
           </div>
+          <label for="szR" class="sz-range">Velikost<input id="szR" type="range" min="10" max="500" step="1" value="80"></label>
           <label class="sz-lock"><input type="checkbox" id="szLock" checked> Ohrani razmerje dizajna</label>
           <p class="sz-info" id="szInfo">Površina: 0,40 m²</p>
           <a class="btn primary" id="szSend" href="#kontakt">Pošlji povpraševanje s to mero <span class="arr">→</span></a>
@@ -693,25 +691,25 @@ html.js-anim .strip .track{animation:none}
 /* ===== table: lasten dizajn na mero ===== */
 (function(){
   var st=document.getElementById('szStage');if(!st)return;
-  var sign=document.getElementById('szSign'),door=document.getElementById('szDoor'),img=document.getElementById('szImg'),ph=document.getElementById('szPh'),
-      W=document.getElementById('szW'),H=document.getElementById('szH'),lock=document.getElementById('szLock'),
+  var sign=document.getElementById('szSign'),img=document.getElementById('szImg'),ph=document.getElementById('szPh'),
+      W=document.getElementById('szW'),H=document.getElementById('szH'),R=document.getElementById('szR'),lock=document.getElementById('szLock'),
       fn=document.getElementById('szFn'),info=document.getElementById('szInfo'),file=document.getElementById('szFile'),name='';
   var ratio=80/50;
   function num(el){var n=parseFloat(String(el.value).replace(',','.'));return n>0?Math.min(n,1000):0}
   function draw(){
     var w=num(W)||1,h=num(H)||1,sw=st.clientWidth,sh=st.clientHeight;
-    var wallW=Math.max(320,w*1.25+190,(h+120)*1.33*1.15);  /* koliko cm stene je vidno */
-    var k=sw/wallW,floor=sh*.07;
-    door.style.width=90*k+'px';door.style.height=200*k+'px';door.style.right=sw*.06+'px';
-    door.style.display=200*k>sh*.93?'none':'grid';
-    var pw=w*k,phh=h*k,left=Math.max(54,(sw-sw*.06-90*k-pw)/2),centerY=sh-floor-160*k;
-    var top=Math.min(Math.max(22,centerY-phh/2),sh-floor-phh-6);
-    sign.style.width=pw+'px';sign.style.height=phh+'px';sign.style.left=left+'px';sign.style.top=Math.max(22,top)+'px';
+    /* dizajn čez ves predogled, prostor ostane samo za oznake mer */
+    var padL=62,padT=40,padR=18,padB=18,aw=sw-padL-padR,ah=sh-padT-padB;
+    var k=Math.min(aw/w,ah/h),pw=w*k,phh=h*k;
+    sign.style.width=pw+'px';sign.style.height=phh+'px';
+    sign.style.left=(padL+(aw-pw)/2)+'px';sign.style.top=(padT+(ah-phh)/2)+'px';
     ph.style.fontSize=Math.max(5,Math.min(pw/11,phh/3.4))+'px';
     document.getElementById('szDw').textContent=fmt(w)+' cm';document.getElementById('szDh').textContent=fmt(h)+' cm';
     info.textContent='Površina: '+(w*h/10000).toFixed(2).replace('.',',')+' m²';
+    if(document.activeElement!==R)R.value=Math.min(500,Math.round(w));
   }
   function fmt(n){return String(Math.round(n*10)/10).replace('.',',')}
+  R.addEventListener('input',function(){W.value=R.value;if(lock.checked)H.value=Math.round(num(W)/ratio);draw()});
   W.addEventListener('input',function(){if(lock.checked&&num(W))H.value=Math.round(num(W)/ratio);draw()});
   H.addEventListener('input',function(){if(lock.checked&&num(H))W.value=Math.round(num(H)*ratio);draw()});
   lock.addEventListener('change',function(){if(lock.checked&&num(W)&&num(H))ratio=num(W)/num(H)});
