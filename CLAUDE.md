@@ -33,8 +33,9 @@ Ta repozitorij je celotna spletna stran **Printex Design**. Urejata jo dva člov
 ## Obrazec za povpraševanje
 - Pošilja prek **Web3Forms** naravnost na info.printexdesign@gmail.com.
 - Ključ je v `site/index.html` v vrstici `var W3F_KEY='…'` (ključ je javen, to je v redu).
-- Če stranka v polje »Telefon ali e-pošta« vpiše e-naslov, se pošlje kot `email` in `replyto`, da gumb »Odgovori« v e-pošti odgovori naravnost stranki.
-- Polja: ime, kontakt, »Kaj potrebujete?« (brez izbirnega seznama storitev).
+- Polja: ime, **e-pošta** (obvezna, samo e-naslov – telefonske številke v obrazcu namenoma ni), »Kaj potrebujete?«. E-naslov se pošlje kot `email` in `replyto`, da gumb »Odgovori« v e-pošti odgovori naravnost stranki.
+- Telefonski številki podjetja ostaneta prikazani ob obrazcu.
+- Brez izbirnega seznama storitev.
 - Če pošiljanje ne uspe, stranka dobi gumb »Odpri v e-pošti« in »Kopiraj sporočilo«.
 - Obrazec deluje samo na pravi spletni strani (Netlify), ne v predogledu na Claudu.
 
