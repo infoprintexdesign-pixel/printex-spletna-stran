@@ -874,8 +874,8 @@ html.js-anim .strip .track{animation:none}
     if(!W3F_KEY||W3F_KEY.indexOf('VPISI')===0){fallback();return}
     btn.disabled=true;var lbl=btn.innerHTML;btn.textContent='Pošiljam …';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({access_key:W3F_KEY,subject:'Novo povpraševanje – '+v('ime'),from_name:'Printex Design spletna stran',
-        ime:v('ime'),kontakt:v('kontakt-polje'),sporocilo:v('opis')||'(brez opisa)',botcheck:document.getElementById('botcheck').checked})})
+      body:JSON.stringify(Object.assign({access_key:W3F_KEY,subject:'Novo povpraševanje – '+v('ime'),from_name:'Printex Design spletna stran',
+        ime:v('ime'),kontakt:v('kontakt-polje'),sporocilo:v('opis')||'(brez opisa)',botcheck:document.getElementById('botcheck').checked},(function(){var m=v('kontakt-polje').match(/[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+/);return m?{email:m[0],replyto:m[0]}:{}})()))})
     .then(function(r){return r.json()})
     .then(function(d){if(d&&d.success){ok.style.display='block';f.reset()}else{fallback()}})
     .catch(fallback)
