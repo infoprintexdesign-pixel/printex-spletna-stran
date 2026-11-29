@@ -219,45 +219,63 @@ section{padding:96px 0}
 .nl-ph small{color:#fff;font-size:.32em;white-space:nowrap}
 .nl-shapes{display:flex;flex-wrap:wrap;gap:8px}
 /* ===== tekstil: lasten motiv ===== */
-.tx-stage{position:relative;background:#1a1917}
-.tx-stage canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;touch-action:none;cursor:grab}
-.tx-stage canvas.drag{cursor:grabbing}
-.tx-tabs{margin-bottom:12px}
-.tx-tabs button{padding:8px 14px;font-size:13px}
-.tx-hint{text-align:center;margin:10px 0 0}
-.tx-panel{display:grid;gap:0;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.tx-sec{padding:18px;border-top:1px solid var(--line);display:grid;gap:12px}
-.tx-sec:first-child{border-top:0}
-.tx-h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-.tx-h span{width:24px;height:24px;border-radius:50%;background:var(--teal);color:var(--bg);display:grid;place-items:center;font-size:12px;flex:none}
-.tx-h b,.tx-h small{font-weight:500;color:var(--muted);font-size:13px;margin-left:auto;text-align:right}
-.tx-cols{display:flex;flex-wrap:wrap;gap:8px}
-.tx-cols button{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
-.tx-cols button[aria-pressed="true"]{outline:2px solid var(--teal);outline-offset:2px}
-.tx-link{font:inherit;font-size:14px;background:none;border:0;padding:0;color:var(--teal);text-decoration:underline;cursor:pointer;justify-self:start}
-.tx-add{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tx-add .btn{justify-content:center;padding:13px 10px}
-.tx-layers{display:grid;gap:6px}
-.tx-layers:empty{display:none}
-.tx-layer{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg);font-size:14px;color:var(--muted);text-align:left;font-family:inherit;width:100%}
-.tx-layer[aria-pressed="true"]{border-color:var(--teal);color:var(--text)}
-.tx-layer i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);flex:none}
-.tx-layer em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tx-edit{display:grid;gap:14px;padding:14px;border:1px solid var(--teal);border-radius:12px;background:rgba(94,200,193,.05)}
-.tx-edit[hidden]{display:none}
-#txTextBox{display:grid;gap:10px}
-#txTextBox[hidden]{display:none}
-.tx-two{display:grid;gap:10px}
-.tx-tcols{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tx-tcols button,.tx-tcols label{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer;position:relative;overflow:hidden}
-.tx-tcols button[aria-pressed="true"]{outline:2px solid var(--teal);outline-offset:2px}
-.tx-tcols label{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
-.tx-tcols input{position:absolute;inset:0;opacity:0;cursor:pointer;padding:0}
-.tx-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tx-row .btn{justify-content:center;padding:12px 10px;font-size:14px}
-.tx-end{gap:14px}
-.tx-end .btn{justify-self:stretch;justify-content:center}
-.tx-lbl{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:8px}
+.od{--surface:var(--panel);--surface-alt:#221f1b;--text:#ffffff;--text-muted:var(--muted);--border:var(--line);--accent:var(--teal);--accent-soft:rgba(94,200,193,.14);--shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.65)}
+.od .od-eyebrow{display:inline-block;font-size:12px;letter-spacing:.16em;color:var(--teal);background:rgba(94,200,193,.12);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.od .od-lede{color:var(--muted);margin:0 0 22px}
+.od .od-garments{margin-bottom:22px}
+.od .od-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:12px 22px;font:inherit;font-size:.9rem;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,border-color .15s,opacity .15s}
+.od .od-accent{background:var(--teal);color:var(--bg)}
+.od .od-accent:hover{transform:translateY(-1px)}
+.od .od-invert{background:var(--text);color:var(--bg)}
+.od .od-invert:hover{opacity:.88}
+.od .od-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.od .od-ghost:hover{border-color:var(--muted)}
+.od .od-block{width:100%}
+.od .od-btn:disabled{opacity:.4;cursor:not-allowed}
+.od .od-btn:disabled:hover{transform:none;opacity:.4}
+.od input.text-field,.od select.text-field{width:auto;font-size:16px}
+.od select.text-field{width:100%}
+.od .color-field{width:44px;padding:3px}
+.od .designer-grid{display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: start;}
+.od .canvas-card, .od .controls-card{background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow);}
+.od .controls-card{display: flex; flex-direction: column; gap: 22px;}
+.od .zoom-bar{display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;}
+.od .canvas-viewport{width: 100%; aspect-ratio: 1 / 1; overflow: auto; border-radius: 14px; background: #e7e7ea; overscroll-behavior: contain;}
+.od #mockup-canvas{width: 100%; height: auto; aspect-ratio: 1 / 1; display: block; touch-action: none; cursor: grab;}
+.od #mockup-canvas.dragging{cursor: grabbing;}
+.od .canvas-hint{font-size: 0.78rem; color: var(--text-muted); text-align: center; margin: 12px 0 0;}
+.od .side-toggle{display: inline-flex; gap: 4px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin-bottom: 14px;}
+.od .side-toggle button{border: none; background: transparent; padding: 8px 20px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; cursor: pointer; color: var(--text-muted); transition: background 0.15s ease, color 0.15s ease;}
+.od .side-toggle button.active{background: var(--surface); color: var(--text); box-shadow: var(--shadow);}
+.od .ctrl-label{font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; display: block; margin-bottom: 10px;}
+.od .file-btn{display: block; border: 1px dashed var(--border); border-radius: 14px; padding: 22px 16px; text-align: center; cursor: pointer; color: var(--text-muted); font-size: 0.88rem; transition: border-color 0.15s ease, color 0.15s ease;}
+.od .file-btn:hover{border-color: var(--accent); color: var(--text);}
+.od .file-btn input{display: none;}
+.od .file-info-row{display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 0.82rem; color: var(--text-muted); background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 10px;}
+.od .file-info{flex: 1; min-width: 0; word-break: break-all;}
+.od .btn-remove-img{flex: none; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); border-radius: 9px; padding: 6px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease;}
+.od .btn-remove-img:hover{border-color: var(--accent); color: var(--text);}
+.od .stepper{display: flex; align-items: center; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;}
+.od .stepper button{background: var(--surface-alt); border: none; width: 42px; height: 40px; font-size: 1.15rem; cursor: pointer; color: var(--text);}
+.od .stepper button:hover{background: var(--accent-soft);}
+.od .stepper button:disabled{opacity: 0.4; cursor: not-allowed;}
+.od .stepper output{flex: 1; text-align: center; font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; font-size: 0.88rem;}
+.od .ctrl-row{display: grid; grid-template-columns: 1fr 1fr; gap: 14px;}
+.od .actions-col{display: flex; flex-direction: column; gap: 10px;}
+.od .hint{font-size: 0.78rem; color: var(--text-muted); line-height: 1.55; margin: 0;}
+.od .btn-line{display: flex; align-items: center; justify-content: center; gap: 8px;}
+.od .btn:disabled{opacity: 0.4; cursor: not-allowed;}
+.od .btn:disabled:hover{transform: none; opacity: 0.4;}
+.od .text-field{flex: 1; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-size: 0.9rem; font-family: inherit;}
+.od .text-field:focus-visible{outline: 2px solid var(--accent); outline-offset: 1px;}
+.od select.text-field{width: 100%; cursor: pointer;}
+.od .color-field{width: 44px; height: 44px; padding: 3px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-alt); cursor: pointer; flex: none;}
+.od .color-swatches{display: flex; flex-wrap: wrap; gap: 8px;}
+.od .color-swatch{border: none; border-radius: 10px; padding: 9px 13px; font-size: 0.74rem; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.16); transition: transform 0.12s ease, box-shadow 0.15s ease;}
+.od .color-swatch:hover{transform: translateY(-1px);}
+.od .color-swatch.active{box-shadow: inset 0 0 0 1px rgba(0,0,0,0.16), 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);}
+.od .designer-grid>*{min-width:0}
+@media (max-width: 780px){.od .designer-grid{grid-template-columns:minmax(0,1fr)}.od .canvas-card,.od .controls-card{padding:14px}}
 .tx-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tx-sizes label{gap:4px;font-size:13px;text-align:center}
 .tx-sizes input{padding:10px 6px;text-align:center}
@@ -620,71 +638,114 @@ html.js-anim .strip .track{animation:none}
         <p class="note">Natisnemo tudi samo en kos. Pri večjih količinah je cena na kos nižja.</p>
         <div class="btns"><a class="btn primary" href="#kontakt">Pošlji motiv <span class="arr">→</span></a></div>
       </div>
-      <div class="visual sz tx">
+      <div class="visual">
         <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
-        <div class="tx-tabs nl-shapes" id="txSide" aria-label="Stran oblačila">
-          <button type="button" data-v="front" aria-pressed="true">Spredaj</button>
-          <button type="button" data-v="back" aria-pressed="false">Zadaj</button>
-          <button type="button" data-v="left" aria-pressed="false">Levi rokav</button>
-          <button type="button" data-v="right" aria-pressed="false">Desni rokav</button>
+        <div class="art" style="background:#1a1917"><img src="img/tekstil/kapuca-front.webp" alt="Pulover s kapuco" width="480" height="480" style="display:block;width:100%;height:auto"></div>
+      </div>
+    </div>
+  </section>
+  <section class="od" id="oblikovalec" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow od-eyebrow" id="designer-eyebrow">OBLIKOVALEC</span>
+      <h2>Oblikujte svoj tisk.</h2>
+      <p class="od-lede">Naložite svojo sliko, jo namestite na izdelek in nam pošljite povpraševanje.</p>
+      <div class="od-garments nl-shapes" id="odGarments" role="group" aria-label="Izdelek">
+        <button type="button" data-garment="majica" aria-pressed="true">Majica</button>
+        <button type="button" data-garment="majica-dolgi-rokavi" aria-pressed="false">Majica z dolgimi rokavi</button>
+        <button type="button" data-garment="pulover" aria-pressed="false">Pulover</button>
+        <button type="button" data-garment="pulover-brez-kapuce" aria-pressed="false">Pulover brez kapuce</button>
+      </div>
+      <div class="designer-grid">
+        <div class="canvas-card">
+          <div class="side-toggle" role="group" aria-label="Stran izdelka">
+            <button type="button" id="side-front" class="active" data-side="front">Spredaj</button>
+            <button type="button" id="side-back" data-side="back">Zadaj</button>
+            <button type="button" id="side-left" data-side="left" hidden>Levo</button>
+            <button type="button" id="side-right" data-side="right" hidden>Desno</button>
+          </div>
+          <div class="zoom-bar">
+            <span class="ctrl-label" style="margin:0;">Približanje</span>
+            <div class="stepper" style="width:150px;">
+              <button type="button" id="zoom-down" aria-label="Oddalji pogled" disabled>&minus;</button>
+              <output id="zoom-out">100%</output>
+              <button type="button" id="zoom-up" aria-label="Približaj pogled">+</button>
+            </div>
+          </div>
+          <div class="canvas-viewport" id="canvas-viewport">
+            <canvas id="mockup-canvas" width="800" height="800" aria-label="Predogled izdelka z naloženim dizajnom"></canvas>
+          </div>
+          <p class="canvas-hint" id="canvas-hint">Naložite sliko in jo povlecite po izdelku &ndash; ostane znotraj označenega polja.</p>
         </div>
-        <div class="art tx-stage">
-          <canvas id="txCanvas" width="800" height="800" aria-label="Predogled oblačila z vašim dizajnom"></canvas>
-        </div>
-        <p class="sz-note tx-hint" id="txHint">Dodajte sliko ali besedilo. Element na oblačilu premaknete tako, da ga povlečete.</p>
-        <div class="tx-panel">
-          <div class="tx-sec">
-            <div class="tx-h"><span>1</span>Oblačilo</div>
-            <div class="nl-shapes" id="txKind">
-              <button type="button" data-v="majica" aria-pressed="true">Majica</button>
-              <button type="button" data-v="dolga-majica" aria-pressed="false">Dolgi rokavi</button>
-              <button type="button" data-v="pulover" aria-pressed="false">Pulover</button>
-              <button type="button" data-v="kapuca" aria-pressed="false">S kapuco</button>
+
+        <div class="controls-card">
+          <div>
+            <span class="ctrl-label">Slika (neobvezno)</span>
+            <label class="file-btn" id="file-btn">
+              <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+              <span id="file-btn-text">Naložite svojo sliko (PNG, JPG, SVG)</span>
+            </label>
+            <div class="file-info-row" id="file-info-row" style="display:none;">
+              <span class="file-info" id="file-info"></span>
+              <button type="button" id="remove-bg-btn" class="btn-remove-img" aria-label="Odstrani belo ozadje">Odstrani ozadje</button>
+              <button type="button" id="remove-image-btn" class="btn-remove-img" aria-label="Odstrani sliko">Odstrani</button>
             </div>
           </div>
-          <div class="tx-sec">
-            <div class="tx-h"><span>2</span>Barva oblačila <b id="txColName"></b></div>
-            <div class="tx-cols" id="txCols"></div>
-            <button type="button" class="tx-link" id="txMore">Pokaži vse barve</button>
-          </div>
-          <div class="tx-sec">
-            <div class="tx-h"><span>3</span>Vaš dizajn <small id="txSideName">spredaj</small></div>
-            <div class="tx-add">
-              <label class="btn ghost sz-up">+ Slika<input type="file" id="txFile" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
-              <button type="button" class="btn ghost" id="txAddText">+ Besedilo</button>
+
+          <div>
+            <span class="ctrl-label">Besedilo (neobvezno)</span>
+            <button type="button" class="od-btn od-ghost od-block" id="add-text-btn" style="margin-bottom:10px;">+ Dodaj besedilo</button>
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+              <input type="text" id="text-input" placeholder="Vnesite besedilo" class="text-field" disabled>
+              <input type="color" id="text-color" value="#111111" class="color-field" aria-label="Barva besedila" disabled>
             </div>
-            <div class="tx-layers" id="txLayers"></div>
-            <div class="tx-edit" id="txEdit" hidden>
-              <div id="txTextBox" hidden>
-                <input id="txText" type="text" placeholder="Vpišite besedilo" aria-label="Besedilo">
-                <div class="tx-two">
-                  <select id="txFont" aria-label="Pisava">
-                    <option value="900 |Unbounded, Arial Black, sans-serif">Debela</option>
-                    <option value="700 |Manrope, Arial, sans-serif">Navadna</option>
-                    <option value="700 |Georgia, Times New Roman, serif">Serif</option>
-                    <option value="400 |Impact, Arial Narrow, sans-serif">Ozka</option>
-                    <option value="700 |Courier New, monospace">Pisalni stroj</option>
-                    <option value="400 italic |Brush Script MT, Segoe Script, cursive">Rokopisna</option>
-                  </select>
-                  <div class="tx-tcols" id="txTCols" aria-label="Barva besedila"></div>
-                </div>
-              </div>
-              <label class="sz-range" for="txSize"><span>Velikost (širina): <b id="txSizeV">20 cm</b></span><input id="txSize" type="range" min="2" max="40" step="0.5" value="20"></label>
-              <label class="sz-range" for="txRot"><span>Zasuk: <b id="txRotV">0°</b></span><input id="txRot" type="range" min="-180" max="180" step="1" value="0"></label>
-              <div class="tx-row">
-                <button type="button" class="btn ghost" id="txCenter">Na sredino</button>
-                <button type="button" class="btn ghost" id="txDel">Izbriši</button>
+            <select id="text-font" class="text-field" aria-label="Pisava besedila" disabled>
+              <option value="sans">Sans (privzeto)</option>
+              <option value="serif">Serif</option>
+              <option value="mono">Monospace</option>
+              <option value="condensed">Impact / debela</option>
+              <option value="script">Rokopisna</option>
+            </select>
+          </div>
+
+          <div class="ctrl-row">
+            <div>
+              <span class="ctrl-label">Velikost</span>
+              <div class="stepper">
+                <button type="button" id="scale-down" aria-label="Pomanjšaj" disabled>&minus;</button>
+                <output id="scale-out">100%</output>
+                <button type="button" id="scale-up" aria-label="Povečaj" disabled>+</button>
               </div>
             </div>
+            <div>
+              <span class="ctrl-label">Zasuk</span>
+              <div class="stepper">
+                <button type="button" id="rotate-down" aria-label="Zasukaj levo" disabled>&minus;</button>
+                <output id="rotate-out">0&deg;</output>
+                <button type="button" id="rotate-up" aria-label="Zasukaj desno" disabled>+</button>
+              </div>
+            </div>
           </div>
-          <div class="tx-sec">
-            <div class="tx-h"><span>4</span>Velikosti in količina</div>
-            <div class="tx-sizes" id="txSizes"></div>
+          <p class="hint" id="selection-hint">Kliknite sliko ali besedilo na izdelku, da ju izberete &ndash; z ročajem v kotu ju lahko povečate.</p>
+
+          <div class="ctrl-row">
+            <button type="button" class="od-btn od-ghost od-block" id="center-btn" disabled>Na sredino</button>
+            <button type="button" class="od-btn od-ghost od-block" id="delete-btn" disabled>Izbriši izbrano</button>
           </div>
-          <div class="tx-sec tx-end">
-            <a class="btn primary" id="txSend" href="#kontakt">Pošlji povpraševanje <span class="arr">→</span></a>
-            <a class="tx-link" id="txDl" href="#" download="printex-dizajn.png">Prenesi predogled (slika)</a>
-            <p class="sz-note">Dizajn vidite samo vi, ostane v vašem brskalniku. Slike in predogled nam po povpraševanju pošljite na info@printexdesign.si.</p>
+
+          <div id="color-section" hidden>
+            <span class="ctrl-label">Barva izdelka</span>
+            <div class="color-swatches" id="color-swatches"></div>
+          </div>
+
+          <div>
+            <span class="ctrl-label">Velikosti in količina</span>
+            <div class="tx-sizes" id="odSizes"></div>
+          </div>
+
+          <div class="actions-col">
+            <button type="button" class="od-btn od-invert od-block" id="copy-design-btn" disabled>Kopiraj dizajn</button>
+            <a class="od-btn od-accent od-block" id="inquiry-btn" href="#kontakt">Pošlji povpraševanje</a>
+            <p class="hint" id="copy-hint">Kliknite »Kopiraj dizajn« in ga prilepite (Ctrl+V ali Cmd+V) v e-pošto na info@printexdesign.si, ko nam pošljete povpraševanje.</p>
           </div>
         </div>
       </div>
@@ -827,157 +888,814 @@ html.js-anim .strip .track{animation:none}
 })();
 </script>
 <script>
-/* ===== tekstil: oblikovalec (fotografije v img/tekstil/, iz testne strani) ===== */
-(function(){
-  var cv=document.getElementById('txCanvas');if(!cv)return;
-  var g=function(i){return document.getElementById(i)},ctx=cv.getContext('2d'),hint=g('txHint');
-  var SETS={"majica":[["Absolute White","#ffffff"],["Ancient Pink","#b07873"],["Apple Green","#b5d334"],["Aqua","#3f8fc4"],["Army","#3f4a3a"],["Atoll Blue","#6cc3cc"],["Blue","#6d80ac"],["Bottle Green","#1b4a34"],["Burgundy","#5c1b2c"],["Candy Pink","#f3b9c7"],["Caribbean Blue","#3cb6ab"],["Chili Red","#7a1f1f"],["Chocolate","#2a1c14"],["Cream","#f1ecd2"],["Dark Grey","#55585a"],["Dark Khaki","#6b6b34"],["Dark Purple","#3a1f5c"],["Deep Black","#0a0a0a"],["Denim","#3e4d5e"],["Earth","#3a2a1e"],["Emerald","#2f8f6f"],["French Navy","#14213a"],["Fuchsia","#a3195b"],["Gold","#e7b512"],["Grey Melange","#b9b9b9"],["Hibiscus","#e0473f"],["Ice Blue","#a9bcc9"],["Kelly Green","#1f7a35"],["Khaki","#767c5e"],["Lemon","#f5e332"],["Light Grey","#b8b3a8"],["Light Purple","#7856a8"],["Mouse Grey","#4b4b52"],["Natural","#ede3ce"],["Off White","#f2ede1"],["Orange","#e2661c"],["Orchid Pink","#d97fa8"],["Petroleum Blue","#123a45"],["Pure Grey","#8b8f92"],["Red","#c81f2a"],["Royal Blue","#1f3f9e"],["Sage Green","#b7c4a3"],["Sand","#d9b98a"],["Sky Blue","#8fbde0"],["Tango Red","#9e1b23"],["Terracotta","#a2542f"],["Ultramarine","#17359e"],["Zinc","#6f716e"],["Ash","#e5e5e2"],["Navy","#131c2e"],["White","#f7f6f3"]],"pulover":[["Apple Green","#a8c9a3"],["Ash Heather","#dcdde0"],["Camel","#8a6a3f"],["Candyfloss","#de8b82"],["Caper Green","#7c7f68"],["Cherry Red","#cc2a2f"],["Chocolate","#3b2620"],["Dark Grey","#1c2128"],["Dark Khaki","#263323"],["Dark Mustard","#cc9a25"],["Dusty Purple","#a3818a"],["Earthy Green","#5f7a76"],["Emerald Green","#17635a"],["Fuchsia","#cc5fa0"],["Green Olive","#565941"],["Grey Camouflage","#b9bcbc"],["Hawaii Blue","#2f74a8"],["Ink Blue","#1c3450"],["Kelly Green","#1f7a4c"],["Light Royal Blue","#2d4ea3"],["Light Sand","#d8c8ab"],["Lime","#a3d66b"],["Moka Brown","#7a6a5c"],["Olive Camouflage","#5a5540"],["Orange","#e8621a"],["Orion Blue","#3d4c5e"],["Oxford Grey","#9a9a9a"],["Pale Pink","#f3d9dd"],["Peach","#c98a72"],["Pistachio","#a4ad84"],["Pumpkin","#d98a1f"],["Purple","#5c3d78"],["Red","#c31432"],["Sky Blue","#8fc1e8"],["Storm Grey","#3a3d3f"],["Straw Yellow","#ecd97a"],["Sweet Grey","#c6c6c8"],["Tropical Blue","#2e79ac"],["True Coral","#d97561"],["Wine","#5c1a2c"],["Yellow","#e8c33d"],["Black","#0c0c0c"],["Forest Green","#1c3d2a"],["Navy","#131c2e"],["White","#ffffff"]]};
-  var KINDS={majica:{label:'Majica',set:'majica'},'dolga-majica':{label:'Majica z dolgimi rokavi',set:'majica'},pulover:{label:'Pulover',set:'pulover'},kapuca:{label:'Pulover s kapuco',set:'pulover'}};
-  var SIDES={front:'spredaj',back:'zadaj',left:'levi rokav',right:'desni rokav'};
-  var TCOLS=['#ffffff','#111111','#5ec8c1','#c81f2a','#e7b512','#1f3f9e','#1f7a35'];
-  var SZ=['XS','S','M','L','XL','2XL','3XL','4XL'],PXCM=7.9,FEW=14;
-  var kind='majica',side='front',colors={},cache={},garment=new Image(),sel=null,drag=null,allCols=false;
-  var L={front:[],back:[],left:[],right:[]};   /* elementi (slike in besedila) za vsako stran */
-  function sleeve(){return side==='left'||side==='right'}
-  function area(){return sleeve()?{x:300,y:150,w:200,h:380}:{x:200,y:130,w:400,h:500}}
-  function defColor(set){var l=SETS[set];for(var i=0;i<l.length;i++)if(/^(White|Absolute White)$/.test(l[i][0]))return l[i];return l[0]}
-  function curColor(){return colors[kind]||(colors[kind]=defColor(KINDS[kind].set))}
-  function source(){
-    var hex=curColor()[1],key=kind+side+hex;if(cache[key])return cache[key];
-    if(!(garment.complete&&garment.naturalWidth))return null;
-    var c=document.createElement('canvas');c.width=c.height=800;var t=c.getContext('2d');
-    t.drawImage(garment,0,0,800,800);t.globalCompositeOperation='multiply';t.fillStyle=hex;t.fillRect(0,0,800,800);
-    t.globalCompositeOperation='destination-in';t.drawImage(garment,0,0,800,800);return cache[key]=c;
-  }
-  /* velikost elementa na platnu */
-  function fontStr(l,px){var f=l.font.split('|');return f[0]+px+'px '+f[1]}
-  function ext(l){
-    var w=l.w*PXCM;
-    if(l.type==='img')return {w:w,h:w*l.img.naturalHeight/l.img.naturalWidth};
-    ctx.save();ctx.font=fontStr(l,100);var tw=Math.max(1,ctx.measureText(l.text||' ').width);ctx.restore();
-    var px=100*w/tw;return {w:w,h:px*1.15,px:px};
-  }
-  function clamp(l){
-    var A=area(),e=ext(l),r=l.rot*Math.PI/180,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r));
-    var hw=Math.min((e.w*c+e.h*s)/2,A.w/2),hh=Math.min((e.w*s+e.h*c)/2,A.h/2);
-    l.x=Math.min(Math.max(l.x,A.x+hw),A.x+A.w-hw);l.y=Math.min(Math.max(l.y,A.y+hh),A.y+A.h-hh);
-  }
-  function maxW(l){var A=area();if(l.type==='img')return Math.min(A.w,A.h*l.img.naturalWidth/l.img.naturalHeight)/PXCM;return A.w/PXCM}
-  function centerXY(l){var A=area();l.x=A.x+A.w/2;l.y=A.y+A.h*(sleeve()?.3:.32)}
-  function drawLayer(l){
-    var e=ext(l);ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.rot*Math.PI/180);
-    if(l.type==='img')ctx.drawImage(l.img,-e.w/2,-e.h/2,e.w,e.h);
-    else{ctx.font=fontStr(l,e.px);ctx.fillStyle=l.color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(l.text,0,e.h*.04)}
-    ctx.restore();
-  }
-  function render(exp){
-    ctx.clearRect(0,0,800,800);
-    if(!exp){ctx.fillStyle='#1a1917';ctx.fillRect(0,0,800,800)}
-    var src=source();if(src)ctx.drawImage(src,0,0);
-    var list=L[side];
-    if(!exp&&(drag||sel)){var A=area();ctx.save();ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(94,200,193,.45)';ctx.lineWidth=2;ctx.strokeRect(A.x,A.y,A.w,A.h);ctx.restore()}
-    list.forEach(drawLayer);
-    if(!exp&&sel&&list.indexOf(sel)>-1){
-      var e=ext(sel);ctx.save();ctx.translate(sel.x,sel.y);ctx.rotate(sel.rot*Math.PI/180);ctx.setLineDash([]);ctx.strokeStyle='#5ec8c1';ctx.lineWidth=2.5;
-      ctx.strokeRect(-e.w/2-6,-e.h/2-6,e.w+12,e.h+12);ctx.restore();
-    }
-    if(!exp&&!list.length&&side==='front'&&!L.back.length&&!L.left.length&&!L.right.length){
-      ctx.save();ctx.font='900 30px Unbounded, Arial';ctx.textAlign='center';ctx.fillStyle='#5ec8c1';ctx.fillText('VAŠ MOTIV',400,300);ctx.restore();
-    }
-  }
-  /* plošča z nastavitvami izbranega elementa */
-  function panel(){
-    var box=g('txLayers');box.innerHTML='';
-    L[side].forEach(function(l,i){
-      var b=document.createElement('button');b.type='button';b.className='tx-layer';b.setAttribute('aria-pressed',l===sel?'true':'false');
-      b.innerHTML='<i>'+(l.type==='img'?'Slika':'Besedilo')+'</i><em></em>';b.querySelector('em').textContent=l.type==='img'?l.name:(l.text||'(prazno)');
-      b.addEventListener('click',function(){select(l)});box.appendChild(b);
+/* ===== tekstil: oblikovalec – prenesen s testne strani (Printex Design artifact), fotografije v img/tekstil/ ===== */
+  (function () {
+    var P = 'img/tekstil/';
+    var GARMENTS = {
+      'majica': { label: 'Majica', colorable: true, colors: 'majica', front: P+'majica-front.webp', back: P+'majica-back.webp', left: P+'majica-left.webp', right: P+'majica-right.webp', area: { x: 40, y: 40, w: 720, h: 720 } },
+      'majica-dolgi-rokavi': { label: 'Majica z dolgimi rokavi', front: P+'dolga-majica-front.webp', back: P+'dolga-majica-back.webp', left: P+'dolga-majica-left.webp', right: P+'dolga-majica-right.webp', area: { x: 40, y: 40, w: 720, h: 720 } },
+      'pulover': { label: 'Pulover', front: P+'kapuca-front.webp', back: P+'kapuca-back.webp', left: P+'kapuca-left.webp', right: P+'kapuca-right.webp', area: { x: 40, y: 40, w: 720, h: 720 }, colorable: true, colors: 'pulover' },
+      'pulover-brez-kapuce': { label: 'Pulover brez kapuce', front: P+'pulover-front.webp', back: P+'pulover-back.webp', left: P+'pulover-left.webp', right: P+'pulover-right.webp', area: { x: 40, y: 40, w: 720, h: 720 } }
+    };
+
+    Object.keys(GARMENTS).forEach(function (key) {
+      var thumb = document.getElementById('thumb-' + key);
+      if (thumb) thumb.src = GARMENTS[key].front;
     });
-    var ed=g('txEdit');ed.hidden=!sel;
-    if(sel){
-      g('txTextBox').hidden=sel.type!=='text';
-      if(sel.type==='text'){if(document.activeElement!==g('txText'))g('txText').value=sel.text;g('txFont').value=sel.font;
-        [].forEach.call(g('txTCols').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-c')===sel.color?'true':'false')})}
-      var mx=Math.max(2,Math.floor(maxW(sel)*2)/2);g('txSize').max=mx;g('txSize').value=sel.w;g('txSizeV').textContent=fmt(sel.w)+' cm';
-      g('txRot').value=sel.rot>180?sel.rot-360:sel.rot;g('txRotV').textContent=g('txRot').value+'°';
+
+    var currentKey = 'majica';
+    var currentSide = 'front';
+    var selectedKind = null;
+    var selectedTextIndex = -1;
+
+    var canvas = document.getElementById('mockup-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var canvasHint = document.getElementById('canvas-hint');
+    var fileInput = document.getElementById('file-input');
+    var fileInfoRow = document.getElementById('file-info-row');
+    var fileInfo = document.getElementById('file-info');
+    var removeImageBtn = document.getElementById('remove-image-btn');
+    var removeBgBtn = document.getElementById('remove-bg-btn');
+    var textInput = document.getElementById('text-input');
+    var textColor = document.getElementById('text-color');
+    var textFontSelect = document.getElementById('text-font');
+    var addTextBtn = document.getElementById('add-text-btn');
+    var FONT_STACKS = {
+      sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      serif: 'Georgia, "Times New Roman", Times, serif',
+      mono: '"Courier New", ui-monospace, "Cascadia Code", Consolas, monospace',
+      condensed: 'Impact, "Arial Black", "Segoe UI", sans-serif',
+      script: '"Brush Script MT", "Segoe Script", cursive'
+    };
+    var scaleOut = document.getElementById('scale-out');
+    var rotateOut = document.getElementById('rotate-out');
+    var scaleUpBtn = document.getElementById('scale-up');
+    var scaleDownBtn = document.getElementById('scale-down');
+    var rotateUpBtn = document.getElementById('rotate-up');
+    var rotateDownBtn = document.getElementById('rotate-down');
+    var inquiryBtn = document.getElementById('inquiry-btn');
+    var copyDesignBtn = document.getElementById('copy-design-btn');
+    var copyHint = document.getElementById('copy-hint');
+    var copyHintDefault = copyHint ? copyHint.textContent : '';
+    var centerBtn = document.getElementById('center-btn');
+    var deleteBtn = document.getElementById('delete-btn');
+    var eyebrow = document.getElementById('designer-eyebrow');
+    var sideButtons = document.querySelectorAll('.side-toggle button');
+    var canvasViewport = document.getElementById('canvas-viewport');
+    var zoomDownBtn = document.getElementById('zoom-down');
+    var zoomUpBtn = document.getElementById('zoom-up');
+    var zoomOutEl = document.getElementById('zoom-out');
+    var colorSection = document.getElementById('color-section');
+    var colorSwatchesEl = document.getElementById('color-swatches');
+
+    var COLOR_SETS = {
+      majica: [
+        { name: 'Absolute White', hex: '#ffffff' },
+        { name: 'Ancient Pink', hex: '#b07873' },
+        { name: 'Apple Green', hex: '#b5d334' },
+        { name: 'Aqua', hex: '#3f8fc4' },
+        { name: 'Army', hex: '#3f4a3a' },
+        { name: 'Atoll Blue', hex: '#6cc3cc' },
+        { name: 'Blue', hex: '#6d80ac' },
+        { name: 'Bottle Green', hex: '#1b4a34' },
+        { name: 'Burgundy', hex: '#5c1b2c' },
+        { name: 'Candy Pink', hex: '#f3b9c7' },
+        { name: 'Caribbean Blue', hex: '#3cb6ab' },
+        { name: 'Chili Red', hex: '#7a1f1f' },
+        { name: 'Chocolate', hex: '#2a1c14' },
+        { name: 'Cream', hex: '#f1ecd2' },
+        { name: 'Dark Grey', hex: '#55585a' },
+        { name: 'Dark Khaki', hex: '#6b6b34' },
+        { name: 'Dark Purple', hex: '#3a1f5c' },
+        { name: 'Deep Black', hex: '#0a0a0a' },
+        { name: 'Denim', hex: '#3e4d5e' },
+        { name: 'Earth', hex: '#3a2a1e' },
+        { name: 'Emerald', hex: '#2f8f6f' },
+        { name: 'French Navy', hex: '#14213a' },
+        { name: 'Fuchsia', hex: '#a3195b' },
+        { name: 'Gold', hex: '#e7b512' },
+        { name: 'Grey Melange', hex: '#b9b9b9' },
+        { name: 'Hibiscus', hex: '#e0473f' },
+        { name: 'Ice Blue', hex: '#a9bcc9' },
+        { name: 'Kelly Green', hex: '#1f7a35' },
+        { name: 'Khaki', hex: '#767c5e' },
+        { name: 'Lemon', hex: '#f5e332' },
+        { name: 'Light Grey', hex: '#b8b3a8' },
+        { name: 'Light Purple', hex: '#7856a8' },
+        { name: 'Mouse Grey', hex: '#4b4b52' },
+        { name: 'Natural', hex: '#ede3ce' },
+        { name: 'Off White', hex: '#f2ede1' },
+        { name: 'Orange', hex: '#e2661c' },
+        { name: 'Orchid Pink', hex: '#d97fa8' },
+        { name: 'Petroleum Blue', hex: '#123a45' },
+        { name: 'Pure Grey', hex: '#8b8f92' },
+        { name: 'Red', hex: '#c81f2a' },
+        { name: 'Royal Blue', hex: '#1f3f9e' },
+        { name: 'Sage Green', hex: '#b7c4a3' },
+        { name: 'Sand', hex: '#d9b98a' },
+        { name: 'Sky Blue', hex: '#8fbde0' },
+        { name: 'Tango Red', hex: '#9e1b23' },
+        { name: 'Terracotta', hex: '#a2542f' },
+        { name: 'Ultramarine', hex: '#17359e' },
+        { name: 'Zinc', hex: '#6f716e' },
+        { name: 'Ash', hex: '#e5e5e2' },
+        { name: 'Navy', hex: '#131c2e' },
+        { name: 'White', hex: '#f7f6f3' }
+      ],
+      pulover: [
+        { name: 'Apple Green', hex: '#a8c9a3' },
+        { name: 'Ash Heather', hex: '#dcdde0' },
+        { name: 'Camel', hex: '#8a6a3f' },
+        { name: 'Candyfloss', hex: '#de8b82' },
+        { name: 'Caper Green', hex: '#7c7f68' },
+        { name: 'Cherry Red', hex: '#cc2a2f' },
+        { name: 'Chocolate', hex: '#3b2620' },
+        { name: 'Dark Grey', hex: '#1c2128' },
+        { name: 'Dark Khaki', hex: '#263323' },
+        { name: 'Dark Mustard', hex: '#cc9a25' },
+        { name: 'Dusty Purple', hex: '#a3818a' },
+        { name: 'Earthy Green', hex: '#5f7a76' },
+        { name: 'Emerald Green', hex: '#17635a' },
+        { name: 'Fuchsia', hex: '#cc5fa0' },
+        { name: 'Green Olive', hex: '#565941' },
+        { name: 'Grey Camouflage', hex: '#b9bcbc' },
+        { name: 'Hawaii Blue', hex: '#2f74a8' },
+        { name: 'Ink Blue', hex: '#1c3450' },
+        { name: 'Kelly Green', hex: '#1f7a4c' },
+        { name: 'Light Royal Blue', hex: '#2d4ea3' },
+        { name: 'Light Sand', hex: '#d8c8ab' },
+        { name: 'Lime', hex: '#a3d66b' },
+        { name: 'Moka Brown', hex: '#7a6a5c' },
+        { name: 'Olive Camouflage', hex: '#5a5540' },
+        { name: 'Orange', hex: '#e8621a' },
+        { name: 'Orion Blue', hex: '#3d4c5e' },
+        { name: 'Oxford Grey', hex: '#9a9a9a' },
+        { name: 'Pale Pink', hex: '#f3d9dd' },
+        { name: 'Peach', hex: '#c98a72' },
+        { name: 'Pistachio', hex: '#a4ad84' },
+        { name: 'Pumpkin', hex: '#d98a1f' },
+        { name: 'Purple', hex: '#5c3d78' },
+        { name: 'Red', hex: '#c31432' },
+        { name: 'Sky Blue', hex: '#8fc1e8' },
+        { name: 'Storm Grey', hex: '#3a3d3f' },
+        { name: 'Straw Yellow', hex: '#ecd97a' },
+        { name: 'Sweet Grey', hex: '#c6c6c8' },
+        { name: 'Tropical Blue', hex: '#2e79ac' },
+        { name: 'True Coral', hex: '#d97561' },
+        { name: 'Wine', hex: '#5c1a2c' },
+        { name: 'Yellow', hex: '#e8c33d' },
+        { name: 'Black', hex: '#0c0c0c' },
+        { name: 'Forest Green', hex: '#1c3d2a' },
+        { name: 'Navy', hex: '#131c2e' },
+        { name: 'White', hex: '#ffffff' }
+      ]
+    };
+    var garmentColors = {};
+    var tintCache = {};
+
+    function getGarmentSource() {
+      if (!GARMENTS[currentKey].colorable) return garmentImg;
+      if (!(garmentImg.complete && garmentImg.naturalWidth)) return garmentImg;
+      var hex = garmentColors[currentKey] || '#ffffff';
+      var cacheKey = currentKey + '|' + currentSide + '|' + hex;
+      if (tintCache[cacheKey]) return tintCache[cacheKey];
+      var w = garmentImg.naturalWidth, h = garmentImg.naturalHeight;
+      var off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      var octx = off.getContext('2d');
+      octx.drawImage(garmentImg, 0, 0, w, h);
+      octx.globalCompositeOperation = 'multiply';
+      octx.fillStyle = hex;
+      octx.fillRect(0, 0, w, h);
+      octx.globalCompositeOperation = 'destination-in';
+      octx.drawImage(garmentImg, 0, 0, w, h);
+      tintCache[cacheKey] = off;
+      return off;
     }
-    g('txSideName').textContent=SIDES[side];
-    g('txColName').textContent=curColor()[0];
-    hint.textContent=L[side].length?'Element izberete s klikom, premaknete pa tako, da ga povlečete.':'Dodajte sliko ali besedilo. Element na oblačilu premaknete tako, da ga povlečete.';
-  }
-  function fmt(n){return String(n).replace('.',',')}
-  function select(l){sel=l;panel();render()}
-  function update(){if(sel)clamp(sel);panel();render()}
-  function add(l){centerXY(l);L[side].push(l);clamp(l);select(l)}
-  function load(){garment=new Image();garment.onload=function(){render()};garment.src='img/tekstil/'+kind+'-'+side+'.webp';sel=L[side][L[side].length-1]||null;panel();render()}
-  function group(id,cb){[].forEach.call(g(id).querySelectorAll('button'),function(b){b.addEventListener('click',function(){
-    [].forEach.call(g(id).querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cb(b.getAttribute('data-v'))})})}
-  function swatches(){
-    var box=g('txCols'),list=SETS[KINDS[kind].set],cur=curColor();box.innerHTML='';
-    list.forEach(function(c,i){
-      var on=c[0]===cur[0];if(!allCols&&i>=FEW&&!on)return;
-      var b=document.createElement('button');b.type='button';b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]);b.setAttribute('aria-pressed',on?'true':'false');
-      b.addEventListener('click',function(){colors[kind]=c;swatches();panel();render()});box.appendChild(b);
+
+    function readableTextColor(hex) {
+      var r = parseInt(hex.slice(1, 3), 16);
+      var g = parseInt(hex.slice(3, 5), 16);
+      var b = parseInt(hex.slice(5, 7), 16);
+      var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return lum > 0.6 ? '#111111' : '#ffffff';
+    }
+
+    function buildColorSwatches(key) {
+      if (!colorSwatchesEl) return;
+      var list = COLOR_SETS[GARMENTS[key].colors] || [];
+      colorSwatchesEl.innerHTML = '';
+      var hex = garmentColors[key] || (list[0] ? list[0].hex : '#ffffff');
+      garmentColors[key] = hex;
+      list.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'color-swatch';
+        if (c.hex === hex) b.classList.add('active');
+        b.style.background = c.hex;
+        b.style.color = readableTextColor(c.hex);
+        b.textContent = c.name;
+        b.setAttribute('aria-label', c.name);
+        b.dataset.hex = c.hex;
+        b.addEventListener('click', function () {
+          garmentColors[currentKey] = c.hex;
+          colorSwatchesEl.querySelectorAll('.color-swatch').forEach(function (s) { s.classList.remove('active'); });
+          b.classList.add('active');
+          render();
+        });
+        colorSwatchesEl.appendChild(b);
+      });
+    }
+
+    var garmentImg = new Image();
+    var dragMode = null;
+    var dragTarget = null;
+    var dragOffset = { x: 0, y: 0 };
+    var resizeBase = { dist: 0, scale: 100 };
+    var panStart = { x: 0, y: 0, scrollLeft: 0, scrollTop: 0 };
+    var viewZoom = 1;
+
+    function applyZoom() {
+      canvas.style.width = (viewZoom * 100) + '%';
+      zoomOutEl.textContent = Math.round(viewZoom * 100) + '%';
+      zoomDownBtn.disabled = viewZoom <= 1;
+      zoomUpBtn.disabled = viewZoom >= 3;
+    }
+    function resetZoom() {
+      viewZoom = 1;
+      applyZoom();
+      canvasViewport.scrollLeft = 0;
+      canvasViewport.scrollTop = 0;
+    }
+    zoomUpBtn.addEventListener('click', function () {
+      viewZoom = Math.min(3, viewZoom + 0.25);
+      applyZoom();
     });
-    g('txMore').textContent=allCols?'Pokaži manj barv':'Pokaži vse barve ('+list.length+')';
-  }
-  g('txMore').addEventListener('click',function(){allCols=!allCols;swatches()});
-  group('txKind',function(v){kind=v;swatches();load()});
-  group('txSide',function(v){side=v;load()});
-  TCOLS.forEach(function(c){var b=document.createElement('button');b.type='button';b.style.background=c;b.setAttribute('data-c',c);b.setAttribute('aria-label','Barva '+c);
-    b.addEventListener('click',function(){if(sel){sel.color=c;update()}});g('txTCols').appendChild(b)});
-  var pick=document.createElement('label');pick.title='Druga barva';pick.innerHTML='<input type="color" aria-label="Druga barva" value="#ffffff">';g('txTCols').appendChild(pick);
-  pick.querySelector('input').addEventListener('input',function(){if(sel){sel.color=this.value;update()}});
-  SZ.forEach(function(z){var l=document.createElement('label');l.innerHTML=z+'<input type="number" min="0" inputmode="numeric" placeholder="0" data-s="'+z+'">';g('txSizes').appendChild(l)});
-  /* dodajanje */
-  g('txFile').addEventListener('change',function(){
-    var f=this.files&&this.files[0],inp=this;if(!f)return;
-    var r=new FileReader();
-    r.onload=function(){var im=new Image();
-      im.onload=function(){var l={type:'img',img:im,name:f.name,w:0,rot:0,x:0,y:0};l.w=Math.max(3,Math.min(sleeve()?8:25,Math.floor(maxW(l))));add(l);inp.value=''};
-      im.onerror=function(){hint.textContent='Te slike ni mogoče odpreti. Poskusite PNG ali JPG.'};im.src=r.result};
-    r.readAsDataURL(f);
-  });
-  g('txAddText').addEventListener('click',function(){
-    var dark=['#0a0a0a','#131c2e','#14213a','#1c2128','#3b2620','#2a1c14'].indexOf(curColor()[1])>-1||parseInt(curColor()[1].slice(1,3),16)<90;
-    add({type:'text',text:'VAŠE BESEDILO',font:g('txFont').options[0].value,color:dark?'#ffffff':'#111111',w:sleeve()?8:22,rot:0,x:0,y:0});
-    setTimeout(function(){var t=g('txText');t.focus();t.select()},30);
-  });
-  g('txText').addEventListener('input',function(){if(sel&&sel.type==='text'){sel.text=this.value;update()}});
-  g('txFont').addEventListener('change',function(){if(sel&&sel.type==='text'){sel.font=this.value;update()}});
-  g('txSize').addEventListener('input',function(){if(sel){sel.w=+this.value;update()}});
-  g('txRot').addEventListener('input',function(){if(sel){sel.rot=(+this.value+360)%360;update()}});
-  g('txCenter').addEventListener('click',function(){if(sel){centerXY(sel);update()}});
-  g('txDel').addEventListener('click',function(){if(!sel)return;var l=L[side];l.splice(l.indexOf(sel),1);sel=l[l.length-1]||null;panel();render()});
-  /* izbira in premikanje na platnu */
-  function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*800/r.height}}
-  function hit(p,l){var e=ext(l),r=-l.rot*Math.PI/180,dx=p.x-l.x,dy=p.y-l.y,x=dx*Math.cos(r)-dy*Math.sin(r),y=dx*Math.sin(r)+dy*Math.cos(r);return Math.abs(x)<=e.w/2+10&&Math.abs(y)<=e.h/2+10}
-  cv.addEventListener('pointerdown',function(e){
-    var p=pos(e),list=L[side],t=null;for(var i=list.length-1;i>=0;i--)if(hit(p,list[i])){t=list[i];break}
-    if(!t){if(sel){sel=null;panel();render()}return}
-    sel=t;drag={dx:p.x-t.x,dy:p.y-t.y};cv.classList.add('drag');try{cv.setPointerCapture(e.pointerId)}catch(_){}panel();render();
-  });
-  cv.addEventListener('pointermove',function(e){if(!drag||!sel)return;var p=pos(e);sel.x=p.x-drag.dx;sel.y=p.y-drag.dy;clamp(sel);render()});
-  function end(){if(!drag)return;drag=null;cv.classList.remove('drag');render()}
-  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  /* prenos in povpraševanje */
-  g('txDl').addEventListener('click',function(e){
-    if(!L[side].length){e.preventDefault();hint.textContent='Najprej dodajte sliko ali besedilo.';return}
-    this.download='printex-'+kind+'-'+SIDES[side].replace(' ','-')+'.png';render(true);try{this.href=cv.toDataURL('image/png')}catch(_){e.preventDefault()}render();
-  });
-  g('txSend').addEventListener('click',function(){
-    var o=g('opis');if(!o)return;
-    var sz=[],tot=0;[].forEach.call(g('txSizes').querySelectorAll('input'),function(i){var n=parseInt(i.value,10);if(n>0){sz.push(i.getAttribute('data-s')+' × '+n);tot+=n}});
-    var t='Tisk na tekstil: '+KINDS[kind].label+', barva '+curColor()[0]+'.';
-    Object.keys(SIDES).forEach(function(k){L[k].forEach(function(l){
-      t+='\n'+SIDES[k].charAt(0).toUpperCase()+SIDES[k].slice(1)+': '+(l.type==='img'?'slika '+l.name+' (pošljem po e-pošti)':'besedilo »'+l.text+'«, barva '+l.color+', pisava '+g('txFont').querySelector('option[value="'+l.font+'"]').textContent.toLowerCase())+', širina '+fmt(l.w)+' cm'+(l.rot?', zasuk '+(l.rot>180?l.rot-360:l.rot)+'°':'')+'.';
-    })});
-    t+='\nVelikosti: '+(sz.length?sz.join(', ')+' (skupaj '+tot+' kos)':'še ne vem');
-    o.value=o.value?t+'\n'+o.value:t;
-  });
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render()});
-  swatches();load();
-})();
+    zoomDownBtn.addEventListener('click', function () {
+      viewZoom = Math.max(1, viewZoom - 0.25);
+      applyZoom();
+      if (viewZoom === 1) { canvasViewport.scrollLeft = 0; canvasViewport.scrollTop = 0; }
+    });
+
+    function freshDesigns() {
+      return {
+        front: { image: null, texts: [] },
+        back: { image: null, texts: [] },
+        left: { image: null, texts: [] },
+        right: { image: null, texts: [] }
+      };
+    }
+    var designs = freshDesigns();
+
+    function currentDesigns() { return designs[currentSide]; }
+    function activeLayer() {
+      if (selectedKind === 'image') return currentDesigns().image;
+      if (selectedKind === 'text') return currentDesigns().texts[selectedTextIndex] || null;
+      return null;
+    }
+
+    function defaultCenter() {
+      var area = GARMENTS[currentKey].area;
+      return { x: area.x + area.w / 2, y: area.y + area.h / 2 };
+    }
+
+    function textFont(fontSize, fontKey) {
+      var stack = FONT_STACKS[fontKey] || FONT_STACKS.sans;
+      return '800 ' + fontSize + 'px ' + stack;
+    }
+
+    function extentFor(kind, layer) {
+      if (kind === 'image') {
+        var iw = layer.iw || layer.img.naturalWidth || 300;
+        var ih = layer.ih || layer.img.naturalHeight || 300;
+        var baseFit = Math.min(280 / iw, 280 / ih);
+        return {
+          dw: iw * baseFit * (layer.state.scale / 100),
+          dh: ih * baseFit * (layer.state.scale / 100)
+        };
+      }
+      var fontSize = 60 * (layer.state.scale / 100);
+      ctx.font = textFont(fontSize, layer.font);
+      var w = ctx.measureText(layer.value || '').width;
+      return { dw: Math.max(w, 14), dh: fontSize * 1.2 };
+    }
+
+    function clampLayerPosition(kind, layer) {
+      var area = GARMENTS[currentKey].area;
+      var ext = extentFor(kind, layer);
+      var rad = layer.state.rotation * Math.PI / 180;
+      var cos = Math.abs(Math.cos(rad));
+      var sin = Math.abs(Math.sin(rad));
+      var bw = ext.dw * cos + ext.dh * sin;
+      var bh = ext.dw * sin + ext.dh * cos;
+
+      var halfW = Math.min(bw / 2, area.w / 2);
+      var halfH = Math.min(bh / 2, area.h / 2);
+      var minX = area.x + halfW;
+      var maxX = area.x + area.w - halfW;
+      var minY = area.y + halfH;
+      var maxY = area.y + area.h - halfH;
+
+      layer.state.x = Math.min(Math.max(layer.state.x, minX), maxX);
+      layer.state.y = Math.min(Math.max(layer.state.y, minY), maxY);
+    }
+
+    function handlePosFor(kind, layer) {
+      var ext = extentFor(kind, layer);
+      var rad = layer.state.rotation * Math.PI / 180;
+      var hx = ext.dw / 2, hy = ext.dh / 2;
+      return {
+        x: layer.state.x + (hx * Math.cos(rad) - hy * Math.sin(rad)),
+        y: layer.state.y + (hx * Math.sin(rad) + hy * Math.cos(rad))
+      };
+    }
+
+    function hitTestLayer(pointer, kind, layer) {
+      if (!layer) return false;
+      var ext = extentFor(kind, layer);
+      var dx = pointer.x - layer.state.x;
+      var dy = pointer.y - layer.state.y;
+      var rad = -layer.state.rotation * Math.PI / 180;
+      var lx = dx * Math.cos(rad) - dy * Math.sin(rad);
+      var ly = dx * Math.sin(rad) + dy * Math.cos(rad);
+      return Math.abs(lx) <= ext.dw / 2 && Math.abs(ly) <= ext.dh / 2;
+    }
+
+    function updateInquiryLink() {
+      var label = GARMENTS[currentKey].label;
+      inquiryBtn.setAttribute('data-label', label);
+    }
+
+    function refreshControlsForSide() {
+      var d = currentDesigns();
+      var activeText = selectedKind === 'text' ? d.texts[selectedTextIndex] : null;
+      textInput.value = activeText ? activeText.value : '';
+      textColor.value = activeText ? activeText.color : '#111111';
+      textFontSelect.value = activeText ? (activeText.font || 'sans') : 'sans';
+      textInput.disabled = !activeText;
+      textColor.disabled = !activeText;
+      textFontSelect.disabled = !activeText;
+      textInput.placeholder = activeText ? 'Vaše besedilo' : 'Vnesite besedilo';
+
+      var layer = activeLayer();
+      scaleOut.textContent = Math.round(layer ? layer.state.scale : 100) + '%';
+      rotateOut.textContent = Math.round(layer ? layer.state.rotation : 0) + '°';
+
+      var dis = !layer;
+      scaleUpBtn.disabled = dis;
+      scaleDownBtn.disabled = dis;
+      rotateUpBtn.disabled = dis;
+      rotateDownBtn.disabled = dis;
+      centerBtn.disabled = dis;
+      deleteBtn.disabled = dis;
+
+      fileInput.value = '';
+      if (d.image) {
+        fileInfoRow.style.display = 'flex';
+        fileInfo.textContent = d.image.name + ' · ' + d.image.iw + '×' + d.image.ih + ' px';
+      } else {
+        fileInfoRow.style.display = 'none';
+      }
+      canvasHint.textContent = (d.image || d.texts.length)
+        ? 'Povlecite, s kotnim ročajem povečajte ali zavrtite izbrani element.'
+        : 'Naložite sliko ali dodajte besedilo, nato ga namestite na izdelek.';
+      copyDesignBtn.disabled = !(d.image || d.texts.length);
+      copyHint.textContent = copyHintDefault;
+    }
+
+    function setSide(side) {
+      currentSide = side;
+      sideButtons.forEach(function (b) { b.classList.toggle('active', b.dataset.side === side); });
+      garmentImg = new Image();
+      garmentImg.onload = render;
+      garmentImg.src = GARMENTS[currentKey][side];
+      var d = currentDesigns();
+      if (d.image) { selectedKind = 'image'; selectedTextIndex = -1; }
+      else if (d.texts.length) { selectedKind = 'text'; selectedTextIndex = 0; }
+      else { selectedKind = null; selectedTextIndex = -1; }
+      refreshControlsForSide();
+      render();
+    }
+    sideButtons.forEach(function (b) {
+      b.addEventListener('click', function () { setSide(b.dataset.side); });
+    });
+
+    window.loadGarment = function (key) {
+      if (!GARMENTS[key]) return;
+      currentKey = key;
+      designs = freshDesigns();
+      selectedKind = null;
+      selectedTextIndex = -1;
+      resetZoom();
+      if (eyebrow) eyebrow.textContent = 'OBLIKOVALEC · ' + GARMENTS[key].label.toUpperCase();
+      document.querySelectorAll('#odGarments button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.garment === key ? 'true' : 'false'); });
+      updateInquiryLink();
+      sideButtons.forEach(function (b) {
+        var side = b.dataset.side;
+        b.hidden = !GARMENTS[key][side];
+      });
+      if (colorSection) {
+        colorSection.hidden = !GARMENTS[key].colorable;
+        if (GARMENTS[key].colorable) buildColorSwatches(key);
+      }
+      setSide('front');
+    };
+
+    function drawImageLayer(layer) {
+      var ext = extentFor('image', layer);
+      ctx.save();
+      ctx.translate(layer.state.x, layer.state.y);
+      ctx.rotate(layer.state.rotation * Math.PI / 180);
+      ctx.drawImage(layer.img, -ext.dw / 2, -ext.dh / 2, ext.dw, ext.dh);
+      ctx.restore();
+    }
+
+    function drawTextLayer(layer) {
+      var fontSize = 60 * (layer.state.scale / 100);
+      ctx.save();
+      ctx.translate(layer.state.x, layer.state.y);
+      ctx.rotate(layer.state.rotation * Math.PI / 180);
+      ctx.font = textFont(fontSize, layer.font);
+      ctx.fillStyle = layer.color || '#111111';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(layer.value || '', 0, 0);
+      ctx.restore();
+    }
+
+    function drawSelection(kind, layer) {
+      var ext = extentFor(kind, layer);
+      var cs = getComputedStyle(document.documentElement);
+      var accent = (cs.getPropertyValue('--accent') || '#187b6f').trim();
+      ctx.save();
+      ctx.translate(layer.state.x, layer.state.y);
+      ctx.rotate(layer.state.rotation * Math.PI / 180);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 5]);
+      ctx.strokeRect(-ext.dw / 2 - 8, -ext.dh / 2 - 8, ext.dw + 16, ext.dh + 16);
+      ctx.restore();
+
+      var hp = handlePosFor(kind, layer);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(hp.x, hp.y, 13, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = accent;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#e7e7ea';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (garmentImg.complete && garmentImg.naturalWidth) {
+        var fit = Math.min(canvas.width / garmentImg.naturalWidth, canvas.height / garmentImg.naturalHeight);
+        var gw = garmentImg.naturalWidth * fit;
+        var gh = garmentImg.naturalHeight * fit;
+        ctx.save();
+        ctx.shadowColor = 'rgba(10,10,15,0.32)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 6;
+        ctx.drawImage(getGarmentSource(), (canvas.width - gw) / 2, (canvas.height - gh) / 2, gw, gh);
+        ctx.restore();
+      }
+
+      var d = currentDesigns();
+      if (d.image) drawImageLayer(d.image);
+      d.texts.forEach(function (t) { drawTextLayer(t); });
+      var active = activeLayer();
+      if (active) drawSelection(selectedKind, active);
+    }
+
+    function canvasPos(evt) {
+      var rect = canvas.getBoundingClientRect();
+      return {
+        x: (evt.clientX - rect.left) * (canvas.width / rect.width),
+        y: (evt.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    canvas.addEventListener('pointerdown', function (evt) {
+      var p = canvasPos(evt);
+      var d = currentDesigns();
+
+      var active = activeLayer();
+      if (active) {
+        var hp = handlePosFor(selectedKind, active);
+        if (Math.hypot(p.x - hp.x, p.y - hp.y) <= 30) {
+          dragMode = 'resize';
+          dragTarget = selectedKind;
+          resizeBase.dist = Math.max(1, Math.hypot(hp.x - active.state.x, hp.y - active.state.y));
+          resizeBase.scale = active.state.scale;
+          canvas.setPointerCapture(evt.pointerId);
+          canvas.classList.add('dragging');
+          return;
+        }
+      }
+
+      for (var i = d.texts.length - 1; i >= 0; i--) {
+        if (hitTestLayer(p, 'text', d.texts[i])) {
+          dragMode = 'move';
+          dragTarget = 'text';
+          selectedKind = 'text';
+          selectedTextIndex = i;
+          dragOffset.x = p.x - d.texts[i].state.x;
+          dragOffset.y = p.y - d.texts[i].state.y;
+          canvas.setPointerCapture(evt.pointerId);
+          canvas.classList.add('dragging');
+          refreshControlsForSide();
+          render();
+          return;
+        }
+      }
+      if (d.image && hitTestLayer(p, 'image', d.image)) {
+        dragMode = 'move';
+        dragTarget = 'image';
+        selectedKind = 'image';
+        selectedTextIndex = -1;
+        dragOffset.x = p.x - d.image.state.x;
+        dragOffset.y = p.y - d.image.state.y;
+        canvas.setPointerCapture(evt.pointerId);
+        canvas.classList.add('dragging');
+        refreshControlsForSide();
+        render();
+        return;
+      }
+
+      if (selectedKind !== null) {
+        selectedKind = null;
+        selectedTextIndex = -1;
+        refreshControlsForSide();
+        render();
+      }
+      if (viewZoom > 1) {
+        dragMode = 'pan';
+        panStart.x = evt.clientX;
+        panStart.y = evt.clientY;
+        panStart.scrollLeft = canvasViewport.scrollLeft;
+        panStart.scrollTop = canvasViewport.scrollTop;
+        canvas.setPointerCapture(evt.pointerId);
+        canvas.classList.add('dragging');
+      }
+    });
+    canvas.addEventListener('pointermove', function (evt) {
+      if (!dragMode) return;
+      if (dragMode === 'pan') {
+        canvasViewport.scrollLeft = panStart.scrollLeft - (evt.clientX - panStart.x);
+        canvasViewport.scrollTop = panStart.scrollTop - (evt.clientY - panStart.y);
+        return;
+      }
+      var p = canvasPos(evt);
+      var d = currentDesigns();
+      var layer = dragTarget === 'text' ? d.texts[selectedTextIndex] : d.image;
+      if (!layer) return;
+      if (dragMode === 'move') {
+        layer.state.x = p.x - dragOffset.x;
+        layer.state.y = p.y - dragOffset.y;
+        clampLayerPosition(dragTarget, layer);
+      } else if (dragMode === 'resize') {
+        var cdist = Math.hypot(p.x - layer.state.x, p.y - layer.state.y);
+        var ratio = cdist / resizeBase.dist;
+        var newScale = Math.min(300, Math.max(10, resizeBase.scale * ratio));
+        layer.state.scale = newScale;
+        clampLayerPosition(dragTarget, layer);
+        scaleOut.textContent = Math.round(newScale) + '%';
+      }
+      render();
+    });
+    function endDrag() {
+      dragMode = null;
+      dragTarget = null;
+      canvas.classList.remove('dragging');
+    }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    function removeWhiteBackground(sourceImg, iw, ih) {
+      var off = document.createElement('canvas');
+      off.width = iw;
+      off.height = ih;
+      var octx = off.getContext('2d');
+      octx.drawImage(sourceImg, 0, 0, iw, ih);
+      var imgData = octx.getImageData(0, 0, iw, ih);
+      var data = imgData.data;
+      var w = iw, h = ih;
+      var visited = new Uint8Array(w * h);
+      var stack = [];
+
+      function isBg(idx) {
+        var r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+        if (a === 0) return true;
+        var maxc = Math.max(r, g, b), minc = Math.min(r, g, b);
+        var chroma = maxc - minc;
+        var brightness = (r + g + b) / 3;
+        return chroma <= 14 && brightness >= 232;
+      }
+
+      function pushIfBg(x, y) {
+        if (x < 0 || x >= w || y < 0 || y >= h) return;
+        var p = y * w + x;
+        if (visited[p]) return;
+        if (isBg(p * 4)) {
+          visited[p] = 1;
+          stack.push(p);
+        }
+      }
+
+      for (var x = 0; x < w; x++) { pushIfBg(x, 0); pushIfBg(x, h - 1); }
+      for (var y = 0; y < h; y++) { pushIfBg(0, y); pushIfBg(w - 1, y); }
+
+      while (stack.length) {
+        var p = stack.pop();
+        data[p * 4 + 3] = 0;
+        var px = p % w, py = (p / w) | 0;
+        pushIfBg(px + 1, py);
+        pushIfBg(px - 1, py);
+        pushIfBg(px, py + 1);
+        pushIfBg(px, py - 1);
+      }
+
+      octx.putImageData(imgData, 0, 0);
+      return off;
+    }
+
+    fileInput.addEventListener('change', function () {
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var c = defaultCenter();
+          var d = currentDesigns();
+          d.image = { img: img, name: file.name, iw: img.naturalWidth || 300, ih: img.naturalHeight || 300, state: { scale: 100, rotation: 0, x: c.x, y: c.y } };
+          selectedKind = 'image';
+          clampLayerPosition('image', d.image);
+          refreshControlsForSide();
+          render();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    addTextBtn.addEventListener('click', function () {
+      var d = currentDesigns();
+      var c = defaultCenter();
+      var layer = { value: 'Besedilo', color: '#111111', font: 'sans', state: { scale: 100, rotation: 0, x: c.x, y: c.y } };
+      d.texts.push(layer);
+      selectedKind = 'text';
+      selectedTextIndex = d.texts.length - 1;
+      clampLayerPosition('text', layer);
+      refreshControlsForSide();
+      render();
+      textInput.focus();
+      textInput.select();
+    });
+    textInput.addEventListener('input', function () {
+      if (selectedKind !== 'text') return;
+      var d = currentDesigns();
+      var layer = d.texts[selectedTextIndex];
+      if (!layer) return;
+      layer.value = textInput.value;
+      render();
+    });
+    textColor.addEventListener('input', function () {
+      if (selectedKind !== 'text') return;
+      var d = currentDesigns();
+      var layer = d.texts[selectedTextIndex];
+      if (layer) { layer.color = textColor.value; render(); }
+    });
+    textFontSelect.addEventListener('change', function () {
+      if (selectedKind !== 'text') return;
+      var d = currentDesigns();
+      var layer = d.texts[selectedTextIndex];
+      if (layer) { layer.font = textFontSelect.value; render(); }
+    });
+
+    scaleUpBtn.addEventListener('click', function () {
+      var layer = activeLayer(); if (!layer) return;
+      layer.state.scale = Math.min(300, layer.state.scale + 5);
+      scaleOut.textContent = Math.round(layer.state.scale) + '%';
+      clampLayerPosition(selectedKind, layer);
+      render();
+    });
+    scaleDownBtn.addEventListener('click', function () {
+      var layer = activeLayer(); if (!layer) return;
+      layer.state.scale = Math.max(10, layer.state.scale - 5);
+      scaleOut.textContent = Math.round(layer.state.scale) + '%';
+      clampLayerPosition(selectedKind, layer);
+      render();
+    });
+    rotateUpBtn.addEventListener('click', function () {
+      var layer = activeLayer(); if (!layer) return;
+      layer.state.rotation = (layer.state.rotation + 5) % 360;
+      rotateOut.textContent = Math.round(layer.state.rotation) + '°';
+      clampLayerPosition(selectedKind, layer);
+      render();
+    });
+    rotateDownBtn.addEventListener('click', function () {
+      var layer = activeLayer(); if (!layer) return;
+      layer.state.rotation = (layer.state.rotation - 5 + 360) % 360;
+      rotateOut.textContent = Math.round(layer.state.rotation) + '°';
+      clampLayerPosition(selectedKind, layer);
+      render();
+    });
+    centerBtn.addEventListener('click', function () {
+      var layer = activeLayer(); if (!layer) return;
+      var c = defaultCenter();
+      layer.state.x = c.x;
+      layer.state.y = c.y;
+      render();
+    });
+    deleteBtn.addEventListener('click', function () {
+      if (!selectedKind) return;
+      var d = currentDesigns();
+      if (selectedKind === 'image') {
+        d.image = null;
+        fileInput.value = '';
+      } else if (selectedKind === 'text') {
+        d.texts.splice(selectedTextIndex, 1);
+        textInput.value = '';
+      }
+      selectedKind = null;
+      selectedTextIndex = -1;
+      refreshControlsForSide();
+      render();
+    });
+    removeBgBtn.addEventListener('click', function () {
+      var d = currentDesigns();
+      if (!d.image) return;
+      d.image.img = removeWhiteBackground(d.image.img, d.image.iw, d.image.ih);
+      render();
+    });
+    removeImageBtn.addEventListener('click', function () {
+      var d = currentDesigns();
+      d.image = null;
+      fileInput.value = '';
+      if (selectedKind === 'image') {
+        if (d.texts.length) { selectedKind = 'text'; selectedTextIndex = 0; }
+        else { selectedKind = null; selectedTextIndex = -1; }
+      }
+      refreshControlsForSide();
+      render();
+    });
+
+    copyDesignBtn.addEventListener('click', function () {
+      var d = currentDesigns();
+      if (!d.image && !d.texts.length) return;
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        if (!navigator.clipboard || !window.ClipboardItem) {
+          copyHint.textContent = 'Kopiranje slike v tem brskalniku ni podprto. Namesto tega naredite zaslonsko sliko.';
+          return;
+        }
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
+          copyHint.textContent = 'Dizajn je kopiran! V odprtem e-poštnem sporočilu ga prilepite s Ctrl+V (Cmd+V na Macu).';
+        }).catch(function () {
+          copyHint.textContent = 'Kopiranje ni uspelo. Naredite zaslonsko sliko in jo priložite ročno.';
+        });
+      }, 'image/png');
+    });
+
+    render();
+
+    /* Printex: izbira oblačila in povpraševanje prek obrazca na strani */
+    document.querySelectorAll('#odGarments button').forEach(function (b) {
+      b.addEventListener('click', function () { window.loadGarment(b.dataset.garment); });
+    });
+    inquiryBtn.addEventListener('click', function () {
+      var o = document.getElementById('opis'); if (!o) return;
+      var names = { front: 'spredaj', back: 'zadaj', left: 'levo', right: 'desno' };
+      var t = 'Tisk na tekstil: ' + GARMENTS[currentKey].label;
+      if (GARMENTS[currentKey].colorable) {
+        var hex = garmentColors[currentKey], list = COLOR_SETS[GARMENTS[currentKey].colors] || [];
+        list.forEach(function (c) { if (c.hex === hex) t += ', barva ' + c.name; });
+      }
+      t += '.';
+      Object.keys(names).forEach(function (k) {
+        var d = designs[k];
+        if (d.image) t += '\n' + names[k].charAt(0).toUpperCase() + names[k].slice(1) + ': slika ' + d.image.name + ' (pošljem po e-pošti).';
+        d.texts.forEach(function (x) { t += '\n' + names[k].charAt(0).toUpperCase() + names[k].slice(1) + ': besedilo »' + x.value + '«, barva ' + x.color + '.'; });
+      });
+      var sz = [], tot = 0;
+      document.querySelectorAll('#odSizes input').forEach(function (i) { var n = parseInt(i.value, 10); if (n > 0) { sz.push(i.dataset.s + ' × ' + n); tot += n; } });
+      t += '\nVelikosti: ' + (sz.length ? sz.join(', ') + ' (skupaj ' + tot + ' kos)' : 'še ne vem');
+      o.value = o.value ? t + '\n' + o.value : t;
+    });
+    ['XS','S','M','L','XL','2XL','3XL','4XL'].forEach(function (z) {
+      var l = document.createElement('label'); l.innerHTML = z + '<input type="number" min="0" inputmode="numeric" placeholder="0" data-s="' + z + '">';
+      document.getElementById('odSizes').appendChild(l);
+    });
+    window.loadGarment('majica');
+  })();
 </script>
 <script>
 /* ===== nalepke: lasten dizajn ===== */
