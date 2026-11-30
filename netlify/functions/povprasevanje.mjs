@@ -72,7 +72,8 @@ export default async (req) => {
     await smtpSend(cfg, from, to, mime);
   } catch (e) {
     console.error('SMTP napaka:', e && e.message);
-    return json(502, { ok: false, error: 'smtp' });
+    // kratek opis napake (brez gesla) – pomaga pri nastavitvi
+    return json(502, { ok: false, error: 'smtp', detail: String(e && e.message || e).slice(0, 200) });
   }
   return json(200, { ok: true, files: files.length });
 };
