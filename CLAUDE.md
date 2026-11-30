@@ -27,7 +27,7 @@ Ta repozitorij je celotna spletna stran **Printex Design**. Urejata jo dva člov
 - Začetna stran: kolaž treh slik – kamper, majice EPJ (logotipi morajo biti vidni), oranžni KTM 233.
 
 ## Oblikovanje
-- Temna stran v barvah logotipa: ozadje `#100f0d`, bela `#ffffff`, turkizna `#5ec8c1`. Brez drugih barv.
+- Temna stran v barvah logotipa: ozadje `#100f0d`, bela `#ffffff`, turkizna `#5ec8c1`. Brez drugih barv (izjema: ikoni Instagram in Facebook sta v svojih originalnih barvah – tako je naročeno).
 - Pisavi: Unbounded (naslovi), Manrope (besedilo), z Google Fonts.
 - Veliki naslovi podstrani imajo turkizno senco (razred `reg`).
 
