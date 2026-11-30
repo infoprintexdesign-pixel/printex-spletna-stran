@@ -1995,5 +1995,25 @@ window.addEventListener('DOMContentLoaded',function(){
   window.PX.route((location.hash||'').replace('#','')||'domov');
 });
 </script>
+<!-- Števec obiskov GoatCounter (brez piškotkov). Vsaka podstran (#nalepke, #tisk-na-tekstil …) se šteje posebej. Statistika: https://printexdesign.goatcounter.com -->
+<script>
+window.goatcounter={no_onload:true};
+(function(){
+  var names={'':'Domov','domov':'Domov','nalepke':'Nalepke','table-in-napisi':'Table in napisi','polepitev-vozil':'Polepitev vozil','tisk-na-tekstil':'Tisk na tekstil','kontakt':'Kontakt'};
+  var last=null;
+  function count(){
+    var h=(location.hash||'').replace('#','');if(h==='avtografika')h='polepitev-vozil';
+    if(!(h in names))h='';
+    var path='/'+(h&&h!=='domov'?h:'');
+    if(path===last||!window.goatcounter||!window.goatcounter.count)return;
+    last=path;
+    try{window.goatcounter.count({path:path,title:names[h]})}catch(e){}
+  }
+  window.addEventListener('hashchange',count);
+  var t=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(t);count()}},300);
+  setTimeout(function(){clearInterval(t)},15000);
+})();
+</script>
+<script data-goatcounter="https://printexdesign.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

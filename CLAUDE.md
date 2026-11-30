@@ -43,6 +43,11 @@ Ta repozitorij je celotna spletna stran **Printex Design**. Urejata jo dva člov
 - Brez izbirnega seznama storitev.
 - Barva besedila v tekstilu se v povpraševanju izpiše z imenom (npr. »bela (#ffffff)«), prazna besedila se izpustijo.
 
+## Obiski
+- Števec **GoatCounter** (brez piškotkov, ni potrebno obvestilo o piškotkih) na dnu `site/index.html`. Statistika: https://printexdesign.goatcounter.com (račun na info@printexdesign.si).
+- Vsaka podstran se šteje kot svoja pot (`/nalepke`, `/tisk-na-tekstil` …), ker se podstrani menjajo z `#`.
+- Netlify ima tudi svojo analitiko (Manage → Analytics), a za paket Personal hrani le 24 ur.
+
 ## Pri urejanju
 - Spreminjaj samo to, kar je naročeno; ostalo pusti, kot je.
 - Nove fotografije pretvori v `.webp` (širina do ~1100 px) in jih shrani v `site/img/`.
