@@ -22,6 +22,7 @@ Ta repozitorij je celotna spletna stran **Printex Design**. Urejata jo dva člov
 - Storitve (v tem vrstnem redu): **01 Nalepke, 02 Table in napisi, 03 Polepitev vozil, 04 Tisk na tekstil.**
 - NE ponujamo: roll up stojal, digitalnega tiska (letaki, vizitke), 3D nalepk, 3D napisov, foto platen, reklamnih transparentov. Paketov za vozila ni.
 - Kontakt: +386 51 273 304, +386 40 539 658, info@printexdesign.si (ta e-naslov je prikazan na strani).
+- Družbena omrežja (ikoni desno zgoraj v glavi, na telefonu v meniju): Instagram https://www.instagram.com/printex__design/ , Facebook https://www.facebook.com/profile.php?id=61574168273688 . Povezavi sta v `site/index.html` dvakrat (`.bar>.social` in `nav .nav-social`).
 - Galerija pri Polepitvi vozil: kamper (prvi), Koc gradnje, Elektro Zupančič, Hočevar, prikolica. Brez napisov na slikah; registrske tablice so zamegljene.
 - Začetna stran: kolaž treh slik – kamper, majice EPJ (logotipi morajo biti vidni), oranžni KTM 233.
 

@@ -80,6 +80,13 @@ nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bo
 .lang button:hover{color:var(--text)}
 .lang button[aria-pressed="true"]{background:var(--teal);color:#100f0d}
 .lang button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.social{display:flex;gap:6px;flex:none}
+.social a{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;color:var(--muted);text-decoration:none;transition:color .2s,border-color .2s}
+.social a:hover{color:var(--teal);border-color:var(--teal)}
+.social a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+nav .nav-social{display:none}
+@media (min-width:981px) and (max-width:1240px){.bar{gap:18px}nav{gap:16px;font-size:14px}nav a{white-space:nowrap}}
+@media (min-width:981px) and (max-width:1120px){.cta-top{display:none}.lang{margin-left:auto}}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
 
 /* pogledi */
@@ -382,6 +389,10 @@ html.js-anim .strip .track{animation:none}
   .lang{order:1;margin-left:auto}
   .menu-btn{order:2;margin-left:0}
   nav{order:3}
+  .bar>.social{display:none}
+  nav .nav-social{display:flex;padding:10px 0 2px}
+  nav .nav-social a{padding:0}
+  nav .nav-social a::after{display:none}
   .bar{flex-wrap:wrap;gap:12px}
   nav{display:none;width:100%;flex-direction:column;gap:2px;padding-bottom:10px}
   nav.open{display:flex}
@@ -415,11 +426,13 @@ html.js-anim .strip .track{animation:none}
       <a href="#polepitev-vozil">Polepitev vozil</a>
       <a href="#tisk-na-tekstil">Tekstil</a>
       <a href="#kontakt">Kontakt</a>
+      <div class="social nav-social"><a href="https://www.instagram.com/printex__design/" target="_blank" rel="noopener" aria-label="Instagram – Printex Design" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61574168273688" target="_blank" rel="noopener" aria-label="Facebook – Printex Design" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3.1z"/></svg></a></div>
     </nav>
     <a class="cta-top" href="#kontakt">Povpraševanje</a>
     <div class="lang" role="group" aria-label="Jezik / Language">
       <button type="button" data-lang="sl" lang="sl" title="Slovenščina">SL</button><button type="button" data-lang="en" lang="en" title="English">EN</button>
     </div>
+    <div class="social"><a href="https://www.instagram.com/printex__design/" target="_blank" rel="noopener" aria-label="Instagram – Printex Design" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61574168273688" target="_blank" rel="noopener" aria-label="Facebook – Printex Design" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3.1z"/></svg></a></div>
   </div>
 </header>
 <script>
