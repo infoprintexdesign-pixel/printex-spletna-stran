@@ -82,8 +82,8 @@
     'Ohrani razmerje dizajna': 'Keep design proportions',
     'Količina (kosov)': 'Quantity (pieces)',
     'Pošlji povpraševanje za te nalepke': 'Send an enquiry for these stickers',
-    'Dizajn vidite samo vi, ostane v vašem brskalniku. Datoteko nam po povpraševanju pošljite na info@printexdesign.si. »Po obliki« pomeni, da nalepko izrežemo po robu vašega dizajna (najbolje deluje PNG s prozornim ozadjem).':
-      'Only you can see the design; it stays in your browser. After your enquiry, please send the file to info@printexdesign.si. “Contour cut” means we cut the sticker along the edge of your design (a PNG with a transparent background works best).',
+    'Dizajn vidite samo vi, ostane v vašem brskalniku. Vaša datoteka se ob povpraševanju priloži samodejno. Opomba: večje datoteke (nad 5 MB) nam pošljite na info@printexdesign.si. »Po obliki« pomeni, da nalepko izrežemo po robu vašega dizajna (najbolje deluje PNG s prozornim ozadjem).':
+      'Only you can see the design; it stays in your browser. Your file is attached to the enquiry automatically. Note: please email larger files (over 5 MB) to info@printexdesign.si. “Contour cut” means we cut the sticker along the edge of your design (a PNG with a transparent background works best).',
     'Predogled nalepke': 'Sticker preview',
     'Vaš dizajn': 'Your design',
     'Oblika nalepke': 'Sticker shape',
@@ -111,8 +111,8 @@
       'We also make just a single sign or a single piece of lettering. We are happy to advise you on size and material.',
     'VAŠ LOKAL': 'YOUR SHOP',
     'Pošlji povpraševanje s to mero': 'Send an enquiry with these dimensions',
-    'Dizajn vidite samo vi, ostane v vašem brskalniku. Datoteko nam po povpraševanju pošljite na info@printexdesign.si.':
-      'Only you can see the design; it stays in your browser. After your enquiry, please send the file to info@printexdesign.si.',
+    'Dizajn vidite samo vi, ostane v vašem brskalniku. Vaša datoteka se ob povpraševanju priloži samodejno. Opomba: večje datoteke (nad 5 MB) nam pošljite na info@printexdesign.si.':
+      'Only you can see the design; it stays in your browser. Your file is attached to the enquiry automatically. Note: please email larger files (over 5 MB) to info@printexdesign.si.',
     'Predogled table na steni': 'Preview of the sign on a wall',
     'Rezana folija ali tiskana nalepka?': 'Cut vinyl or printed sticker?',
     'Ne veste, kaj izbrati? Tukaj je kratka primerjava, z veseljem pa svetujemo tudi osebno.':
