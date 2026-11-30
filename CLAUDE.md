@@ -24,7 +24,7 @@ Ta repozitorij je celotna spletna stran **Printex Design**. Urejata jo dva člov
 - Kontakt: +386 51 273 304, +386 40 539 658, info@printexdesign.si (ta e-naslov je prikazan na strani).
 - Družbena omrežja (ikoni desno zgoraj v glavi, na telefonu v meniju): Instagram https://www.instagram.com/printex__design/ , Facebook https://www.facebook.com/profile.php?id=61574168273688 . Povezavi sta v `site/index.html` dvakrat (`.bar>.social` in `nav .nav-social`).
 - Galerija pri Polepitvi vozil: kamper (prvi), Koc gradnje, Elektro Zupančič, Hočevar, prikolica. Brez napisov na slikah; registrske tablice so zamegljene.
-- Pri Polepitvi vozil je pod galerijo še razdelek **Polepitev motorjev** (`#motorji`, besedilo + galerija `.gallery.moto`: KTM 233, beli KTM 733, Honda 766).
+- Pri Polepitvi vozil je pod galerijo še razdelek **Polepitev motorjev** (`#motorji`): besedilo, pod njim galerija `.gallery.moto` z 8 slikami (4 v vrsti, na telefonu 2): Husqvarna 86, Kawasaki 604, Honda 68, KTM 233, Husqvarna 86 od blizu, Kawasaki od blizu, Honda 766, beli KTM 733.
 - Začetna stran: kolaž treh slik – kamper, majice EPJ (logotipi morajo biti vidni), oranžni KTM 233.
 
 ## Oblikovanje

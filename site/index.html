@@ -174,8 +174,8 @@ section{padding:96px 0}
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--k,var(--m));margin-bottom:14px}
-.split h2,.big-h{font-size:clamp(28px,3.4vw,42px);font-weight:700;margin-bottom:20px}
-.split p{color:var(--muted);margin-bottom:18px}
+.split h2,.moto-intro h2,.big-h{font-size:clamp(28px,3.4vw,42px);font-weight:700;margin-bottom:20px}
+.split p,.moto-intro p{color:var(--muted);margin-bottom:18px}
 .ticks{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:12px}
 .ticks li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start}
 .ticks li::before{content:"";width:10px;height:10px;margin-top:8px;border-radius:2px;background:var(--k,var(--m))}
@@ -313,9 +313,10 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;gap:14px}
 .gallery figure{margin:0;position:relative;overflow:hidden;border-radius:12px;cursor:zoom-in;background:var(--panel);border:1px solid var(--line)}
 .gallery figure:nth-child(1){grid-column:span 3;grid-row:span 2}
-.gallery.moto{grid-template-columns:1fr 1fr;grid-auto-rows:210px}
-.gallery.moto figure:nth-child(n){grid-column:span 1;grid-row:span 1}
-.gallery.moto figure:nth-child(1){grid-column:span 2}
+.moto-intro{max-width:720px;margin-bottom:36px}
+.gallery.moto{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto}
+.gallery.moto figure:nth-child(n){grid-column:span 1;grid-row:span 1;aspect-ratio:3/4}
+@media (max-width:980px){.gallery.moto{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gallery figure:nth-child(2){grid-column:span 3}
 .gallery figure:nth-child(3){grid-column:span 3}
 .gallery figure:nth-child(4){grid-column:span 3}
@@ -650,8 +651,8 @@ html.js-anim .strip .track{animation:none}
     </div>
   </section>
   <section id="motorji">
-    <div class="wrap split">
-      <div>
+    <div class="wrap">
+      <div class="moto-intro">
         <div class="kicker">Motorji</div>
         <h2>Polepitev motorjev</h2>
         <p>Kros, enduro ali cestni motor – grafiko pripravimo po vaši želji, jo natisnemo in izrežemo točno po obliki plastike.</p>
@@ -665,9 +666,14 @@ html.js-anim .strip .track{animation:none}
         <div class="btns"><a class="btn primary" href="#kontakt">Pošlji povpraševanje <span class="arr">→</span></a></div>
       </div>
       <div class="gallery moto">
+        <figure><img src="img/moto-husqvarna-86.webp" alt="Husqvarna s številko 86 in sponzorsko grafiko" loading="lazy"></figure>
+        <figure><img src="img/moto-kawasaki-604.webp" alt="Kawasaki KX s številko 604" loading="lazy"></figure>
+        <figure><img src="img/moto-honda-68.webp" alt="Honda CRF s številko 68" loading="lazy"></figure>
         <figure><img src="img/kros-ktm-233.webp" alt="Kros motor KTM s številko 233" loading="lazy"></figure>
-        <figure><img src="img/kros-ktm.webp" alt="Bel kros motor KTM s številko 733" loading="lazy"></figure>
+        <figure><img src="img/moto-husqvarna-86-detajl.webp" alt="Startna tablica 86 in grafika na Husqvarni od blizu" loading="lazy"></figure>
+        <figure><img src="img/moto-kawasaki-604-detajl.webp" alt="Grafika na stranici Kawasakija KX od blizu" loading="lazy"></figure>
         <figure><img src="img/kros-honda.webp" alt="Kros motor Honda s številko 766" loading="lazy"></figure>
+        <figure><img src="img/kros-ktm.webp" alt="Bel kros motor KTM s številko 733" loading="lazy"></figure>
       </div>
     </div>
   </section>
