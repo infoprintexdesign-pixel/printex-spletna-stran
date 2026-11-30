@@ -33,15 +33,18 @@ Ta repozitorij je celotna spletna stran **Printex Design**. Urejata jo dva člov
 - Veliki naslovi podstrani imajo turkizno senco (razred `reg`).
 
 ## Obrazec za povpraševanje
-- Pošilja prek **Netlify Forms** (obrazec `povprasevanje`), da gredo zraven tudi slike. Obvestila po e-pošti na info.printexdesign@gmail.com se nastavijo v Netlifyju (Project configuration → Notifications → Form submission notifications). Vsa povpraševanja so vidna tudi v Netlifyju pod »Forms«.
+- **Glavna pot (od 30. 11. 2026): Netlify funkcija `netlify/functions/povprasevanje.mjs` na `/api/povprasevanje`.** Prejme obrazec s datotekami in ga po SMTP nabiralnika info@printexdesign.si pošlje kot e-mail s **pravimi priponkami v polni kakovosti** (Netlify Forms povezave do datotek ne delujejo). Brez npm knjižnic (lasten SMTP odjemalec).
+  - Nastavitve v Netlifyju (Project configuration → Environment variables): `SMTP_HOST`, `SMTP_PORT` (465 ali 587), `SMTP_USER`, `SMTP_PASS`, neobvezno `SMTP_SECURE`, `MAIL_TO` (privzeto info.printexdesign@gmail.com), `MAIL_FROM`. Gesla ne piši v kodo.
+  - Če funkcija ne deluje (npr. ni nastavljena), stran pošlje prek Netlify Forms (spodaj), nato prek Web3Forms.
+  - Skupaj največ **5 MB** priponk na povpraševanje (meja Netlify funkcij je ~6 MB).
+- Rezervna pot: **Netlify Forms** (obrazec `povprasevanje`). Obvestila po e-pošti na info.printexdesign@gmail.com se nastavijo v Netlifyju (Project configuration → Notifications → Form submission notifications). Vsa povpraševanja so vidna tudi v Netlifyju pod »Forms«.
 - V `site/index.html` je skrit obrazec `<form name="povprasevanje" data-netlify="true" … hidden style="display:none!important">` (inline stil je nujen, ker CSS `form{display:grid}` sicer povozi `hidden`) s seznamom vseh polj. Netlify ga prebere ob objavi – **novo polje ali datoteko dodaj tudi tja**, sicer se ne shrani.
 - Priloge iz oblikovalnikov (samo če je stranka v oblikovalniku kliknila »Pošlji povpraševanje«): `window.PXAttach.tekstil|nalepke|table = {on, get}`.
   - Tekstil: `predogled-spredaj|zadaj|levo|desno` (JPG predogled izdelka z dizajnom) in `slika-…` (izvirna slika stranke).
   - Nalepke: `nalepka`, table: `tabla` (izvirna datoteka stranke).
   - Priponke, ki jih stranka doda v polju »Kaj potrebujete?« (gumb »Dodaj priponko«: PDF, SVG, JPG, PNG, WEBP, HEIC, AI, EPS, TIF; največ 5): `priponka-1` … `priponka-5` (`window.PXGetAtt`, `PXClearAtt`). Gredo pred slikami iz oblikovalnikov.
   - Izvirne datotek (priponke, `slika-…`, `nalepka`, `tabla`) se pošljejo nespremenjene, v polni kakovosti, in imajo prednost; predogledi (`predogled-…`) gredo zadnji.
-  - Skupaj največ 7 MB na povpraševanje (Netlify sprejme do 8 MB); kar ne gre zraven, je našteto v sporočilu, stranka pa dobi obvestilo, naj to pošlje na info@printexdesign.si.
-  - V e-mailu od Netlifyja so datoteke povezave (ne priponke); vse so tudi v Netlifyju pod Forms.
+  - Kar ne gre zraven (nad 5 MB), je našteto v sporočilu, stranka pa dobi obvestilo, naj to pošlje na info@printexdesign.si.
 - Če Netlify ne uspe (npr. v predogledu na Claudu), se besedilo pošlje prek **Web3Forms** (ključ `var W3F_KEY='…'`, javen, to je v redu) – brez slik, z opombo. Če ne uspe niti to, stranka dobi gumb »Odpri v e-pošti« in »Kopiraj sporočilo«.
 - Polja: ime, **e-pošta** (obvezna, samo e-naslov – telefonske številke v obrazcu namenoma ni), »Kaj potrebujete?«. Polje e-pošte se pošlje kot `email` (Netlify) oz. `email`+`replyto` (Web3Forms), da gumb »Odgovori« odgovori naravnost stranki.
 - Telefonski številki podjetja ostaneta prikazani ob obrazcu.
