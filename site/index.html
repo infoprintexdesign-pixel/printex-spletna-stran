@@ -741,7 +741,7 @@ html.js-anim .strip .track{animation:none}
           <div class="actions-col">
             <button type="button" class="od-btn od-invert od-block" id="copy-design-btn" disabled>Kopiraj dizajn</button>
             <a class="od-btn od-accent od-block" id="inquiry-btn" href="#kontakt">Pošlji povpraševanje</a>
-            <p class="hint" id="copy-hint">Kliknite »Kopiraj dizajn« in ga prilepite (Ctrl+V ali Cmd+V) v e-pošto na info@printexdesign.si, ko nam pošljete povpraševanje.</p>
+            <p class="hint" id="copy-hint">Ob pošiljanju povpraševanja se predogled in vaša slika priložita samodejno.</p>
           </div>
         </div>
       </div>
@@ -791,6 +791,14 @@ html.js-anim .strip .track{animation:none}
             <p style="color:var(--muted);font-size:14px;margin-top:10px">Če se e-pošta ne odpre, kopirajte sporočilo in ga pošljite na info@printexdesign.si.</p>
             <span id="copied" style="margin-left:10px;color:var(--muted)"></span>
           </div>
+        </form>
+        <!-- Netlify Forms: skrit obrazec, da Netlify ob objavi prepozna polja (tudi slike). Pošilja ga skripta »povpraševanje«. -->
+        <form name="povprasevanje" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+          <input type="hidden" name="form-name" value="povprasevanje"><input name="bot-field"><input type="hidden" name="subject">
+          <input name="ime"><input type="email" name="email"><textarea name="sporocilo"></textarea>
+          <input type="file" name="predogled-spredaj"><input type="file" name="predogled-zadaj"><input type="file" name="predogled-levo"><input type="file" name="predogled-desno">
+          <input type="file" name="slika-spredaj"><input type="file" name="slika-zadaj"><input type="file" name="slika-levo"><input type="file" name="slika-desno">
+          <input type="file" name="nalepka"><input type="file" name="tabla">
         </form>
       </div>
     </div>
@@ -869,12 +877,40 @@ html.js-anim .strip .track{animation:none}
     msg.textContent='Povpraševanje – Printex Design\n\nIme: '+v('ime')+'\nE-pošta: '+v('kontakt-polje')+(v('opis')?'\n\nOpis:\n'+v('opis'):'');
     if(!W3F_KEY||W3F_KEY.indexOf('VPISI')===0){fallback();return}
     btn.disabled=true;var lbl=btn.innerHTML;btn.textContent='Pošiljam …';
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(({access_key:W3F_KEY,subject:'Novo povpraševanje – '+v('ime'),from_name:'Printex Design spletna stran',
-        ime:v('ime'),email:v('kontakt-polje'),replyto:v('kontakt-polje'),sporocilo:v('opis')||'(brez opisa)',botcheck:document.getElementById('botcheck').checked}))})
-    .then(function(r){return r.json()})
-    .then(function(d){if(d&&d.success){ok.style.display='block';f.reset()}else{fallback()}})
-    .catch(fallback)
+    var done=function(){ok.style.display='block';f.reset();if(window.PXAttach)Object.keys(PXAttach).forEach(function(k){PXAttach[k].on=false})};
+    var web3=function(note){
+      if(!W3F_KEY||W3F_KEY.indexOf('VPISI')===0){fallback();return Promise.resolve()}
+      return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(({access_key:W3F_KEY,subject:'Novo povpraševanje – '+v('ime'),from_name:'Printex Design spletna stran',
+          ime:v('ime'),email:v('kontakt-polje'),replyto:v('kontakt-polje'),sporocilo:(v('opis')||'(brez opisa)')+(note||''),botcheck:document.getElementById('botcheck').checked}))})
+      .then(function(r){return r.json()})
+      .then(function(d){if(d&&d.success){done()}else{fallback()}})
+      .catch(fallback);
+    };
+    /* slike iz oblikovalnikov (tekstil, nalepke, table) – samo tiste, pri katerih je stranka kliknila »Pošlji povpraševanje« */
+    var getFiles=function(){
+      var P=window.PXAttach||{},jobs=[];
+      Object.keys(P).forEach(function(k){if(P[k].on)jobs.push(Promise.resolve(P[k].get()).catch(function(){return []}))});
+      return Promise.all(jobs).then(function(a){return [].concat.apply([],a)});
+    };
+    getFiles().then(function(files){
+      if(document.getElementById('botcheck').checked){done();return}
+      var fd=new FormData(),total=0,LIMIT=7*1024*1024,sent=[],skipped=[];
+      fd.append('form-name','povprasevanje');fd.append('bot-field','');
+      fd.append('subject','Novo povpraševanje – '+v('ime'));
+      fd.append('ime',v('ime'));fd.append('email',v('kontakt-polje'));
+      files.forEach(function(x){if(!x||!x.blob)return;if(total+x.blob.size>LIMIT){skipped.push(x.name);return}total+=x.blob.size;fd.append(x.field,x.blob,x.name);sent.push(x.name)});
+      var text=v('opis')||'(brez opisa)';
+      if(sent.length)text+='\n\nPriloge: '+sent.join(', ');
+      if(skipped.length)text+='\nPrevelike za pošiljanje (prosite stranko zanje): '+skipped.join(', ');
+      fd.append('sporocilo',text);
+      return fetch('/',{method:'POST',body:fd}).then(function(r){
+        if(!r.ok)throw new Error('netlify '+r.status);
+        done();
+      }).catch(function(){
+        return web3(files.length?'\n\n(Slik iz oblikovalnika ni bilo mogoče priložiti: '+files.map(function(x){return x.name}).join(', ')+'. Prosite stranko, naj jih pošlje po e-pošti.)':'');
+      });
+    }).catch(function(){return web3('')})
     .then(function(){btn.disabled=false;btn.innerHTML=lbl});
   });
   document.getElementById('copy').addEventListener('click',function(){
@@ -1531,7 +1567,7 @@ html.js-anim .strip .track{animation:none}
         img.onload = function () {
           var c = defaultCenter();
           var d = currentDesigns();
-          d.image = { img: img, name: file.name, iw: img.naturalWidth || 300, ih: img.naturalHeight || 300, state: { scale: 100, rotation: 0, x: c.x, y: c.y } };
+          d.image = { img: img, file: file, name: file.name, iw: img.naturalWidth || 300, ih: img.naturalHeight || 300, state: { scale: 100, rotation: 0, x: c.x, y: c.y } };
           selectedKind = 'image';
           clampLayerPosition('image', d.image);
           refreshControlsForSide();
@@ -1667,9 +1703,49 @@ html.js-anim .strip .track{animation:none}
     document.querySelectorAll('#odGarments button').forEach(function (b) {
       b.addEventListener('click', function () { window.loadGarment(b.dataset.garment); });
     });
+    /* Printex: slike za povpraševanje – predogled vsake oblikovane strani + izvirna slika stranke */
+    var SIDE_SL = { front: 'spredaj', back: 'zadaj', left: 'levo', right: 'desno' };
+    function hasText(t) { return t && String(t.value || '').trim() !== ''; }
+    function sideHasDesign(side) { var d = designs[side]; return !!(d.image || d.texts.some(hasText)); }
+    function renderSideBlob(side) {
+      return new Promise(function (resolve) {
+        var gi = new Image();
+        gi.onload = gi.onerror = function () {
+          var off = document.createElement('canvas');
+          off.width = canvas.width; off.height = canvas.height;
+          var sv = { c: canvas, x: ctx, g: garmentImg, s: currentSide, k: selectedKind, i: selectedTextIndex };
+          canvas = off; ctx = off.getContext('2d'); garmentImg = gi; currentSide = side; selectedKind = null; selectedTextIndex = -1;
+          try { render(); } finally { canvas = sv.c; ctx = sv.x; garmentImg = sv.g; currentSide = sv.s; selectedKind = sv.k; selectedTextIndex = sv.i; }
+          try { off.toBlob(function (b) { resolve(b); }, 'image/jpeg', 0.88); } catch (e) { resolve(null); }
+        };
+        gi.src = GARMENTS[currentKey][side];
+      });
+    }
+    function collectFiles() {
+      var label = GARMENTS[currentKey].label.toLowerCase().replace(/\s+/g, '-');
+      var jobs = [];
+      Object.keys(SIDE_SL).forEach(function (side) {
+        if (!GARMENTS[currentKey][side] || !sideHasDesign(side)) return;
+        var sl = SIDE_SL[side];
+        jobs.push(renderSideBlob(side).then(function (b) { return b ? [{ field: 'predogled-' + sl, blob: b, name: 'predogled-' + label + '-' + sl + '.jpg' }] : []; }));
+        var im = designs[side].image;
+        if (im && im.file) jobs.push(Promise.resolve([{ field: 'slika-' + sl, blob: im.file, name: im.file.name }]));
+      });
+      return Promise.all(jobs).then(function (a) { return [].concat.apply([], a); });
+    }
+    var TEXT_COLORS = [['bela','#ffffff'],['črna','#000000'],['siva','#808080'],['rdeča','#d01c1c'],['oranžna','#f07a16'],['rumena','#f2d21b'],['zelena','#2e9b3e'],['temno zelena','#1d4d2b'],['modra','#1f4fd1'],['temno modra','#14213d'],['svetlo modra','#78b9e8'],['turkizna','#3cc0b5'],['vijolična','#6a3fa0'],['roza','#ef87b3'],['rjava','#6b4426'],['bež','#e3cfa8'],['zlata','#c9a227'],['srebrna','#c0c0c0']];
+    function colorName(hex) {
+      var h = String(hex || '').replace('#', ''); if (h.length !== 6) return hex || '';
+      var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16), best = '', bd = 1e9;
+      TEXT_COLORS.forEach(function (c) {
+        var x = c[1].replace('#', ''), d = Math.pow(r - parseInt(x.slice(0, 2), 16), 2) + Math.pow(g - parseInt(x.slice(2, 4), 16), 2) + Math.pow(b - parseInt(x.slice(4, 6), 16), 2);
+        if (d < bd) { bd = d; best = c[0]; }
+      });
+      return best + ' (' + String(hex).toLowerCase() + ')';
+    }
     inquiryBtn.addEventListener('click', function () {
       var o = document.getElementById('opis'); if (!o) return;
-      var names = { front: 'spredaj', back: 'zadaj', left: 'levo', right: 'desno' };
+      var names = SIDE_SL;
       var t = 'Tisk na tekstil: ' + GARMENTS[currentKey].label;
       if (GARMENTS[currentKey].colorable) {
         var hex = garmentColors[currentKey], list = COLOR_SETS[GARMENTS[currentKey].colors] || [];
@@ -1678,13 +1754,15 @@ html.js-anim .strip .track{animation:none}
       t += '.';
       Object.keys(names).forEach(function (k) {
         var d = designs[k];
-        if (d.image) t += '\n' + names[k].charAt(0).toUpperCase() + names[k].slice(1) + ': slika ' + d.image.name + ' (pošljem po e-pošti).';
-        d.texts.forEach(function (x) { t += '\n' + names[k].charAt(0).toUpperCase() + names[k].slice(1) + ': besedilo »' + x.value + '«, barva ' + x.color + '.'; });
+        if (d.image) t += '\n' + names[k].charAt(0).toUpperCase() + names[k].slice(1) + ': slika ' + d.image.name + '.';
+        d.texts.filter(hasText).forEach(function (x) { t += '\n' + names[k].charAt(0).toUpperCase() + names[k].slice(1) + ': besedilo »' + String(x.value).trim() + '«, barva ' + colorName(x.color) + '.'; });
       });
       var sz = [], tot = 0;
       document.querySelectorAll('#odSizes input').forEach(function (i) { var n = parseInt(i.value, 10); if (n > 0) { sz.push(i.dataset.s + ' × ' + n); tot += n; } });
       t += '\nVelikosti: ' + (sz.length ? sz.join(', ') + ' (skupaj ' + tot + ' kos)' : 'še ne vem');
       o.value = o.value ? t + '\n' + o.value : t;
+      window.PXAttach = window.PXAttach || {};
+      window.PXAttach.tekstil = { on: true, get: collectFiles };
     });
     ['XS','S','M','L','XL','2XL','3XL','4XL'].forEach(function (z) {
       var l = document.createElement('label'); l.innerHTML = z + '<input type="number" min="0" inputmode="numeric" placeholder="0" data-s="' + z + '">';
@@ -1698,7 +1776,7 @@ html.js-anim .strip .track{animation:none}
 (function(){
   var st=document.getElementById('nlStage');if(!st)return;
   var g=function(i){return document.getElementById(i)};
-  var el=g('nlSt'),img=g('nlImg'),ph=g('nlPh'),W=g('nlW'),H=g('nlH'),R=g('nlR'),lock=g('nlLock'),Q=g('nlQ'),fn=g('nlFn'),file=g('nlFile'),name='',ratio=1,shape='rect';
+  var el=g('nlSt'),img=g('nlImg'),ph=g('nlPh'),W=g('nlW'),H=g('nlH'),R=g('nlR'),lock=g('nlLock'),Q=g('nlQ'),fn=g('nlFn'),file=g('nlFile'),name='',upFile=null,ratio=1,shape='rect';
   var names={rect:'pravokotna',circle:'okrogla',cut:'izrezana po obliki'};
   function num(e){var n=parseFloat(String(e.value).replace(',','.'));return n>0?Math.min(n,100):0}
   function fmt(n){return String(Math.round(n*10)/10).replace('.',',')}
@@ -1733,7 +1811,7 @@ html.js-anim .strip .track{animation:none}
     r.onload=function(){
       img.onload=function(){
         if(img.naturalWidth&&img.naturalHeight){imgRatio=img.naturalWidth/img.naturalHeight;if(shape!=='circle'){ratio=imgRatio;lock.checked=true;setH()}}
-        img.hidden=false;ph.style.display='none';name=f.name;fn.textContent=f.name;draw();
+        img.hidden=false;ph.style.display='none';name=f.name;upFile=f;fn.textContent=f.name;draw();
       };
       img.src=r.result;
     };
@@ -1741,8 +1819,10 @@ html.js-anim .strip .track{animation:none}
   });
   g('nlSend').addEventListener('click',function(){
     var o=g('opis');if(!o)return;
-    var t='Nalepke ('+names[shape]+'), velikost '+fmt(num(W))+' × '+fmt(num(H))+' cm, količina: '+(parseInt(Q.value,10)||'?')+' kos'+(name?'. Dizajn: '+name+' (pošljem po e-pošti)':'')+'.';
+    var t='Nalepke ('+names[shape]+'), velikost '+fmt(num(W))+' × '+fmt(num(H))+' cm, količina: '+(parseInt(Q.value,10)||'?')+' kos'+(name?'. Dizajn: '+name:'')+'.';
     o.value=o.value?t+'\n'+o.value:t;
+    window.PXAttach=window.PXAttach||{};
+    window.PXAttach.nalepke={on:true,get:function(){return upFile?[{field:'nalepka',blob:upFile,name:upFile.name}]:[]}};
   });
   window.addEventListener('resize',draw);
   new MutationObserver(draw).observe(document.querySelector('[data-view="nalepke"]'),{attributes:true});
@@ -1756,7 +1836,7 @@ html.js-anim .strip .track{animation:none}
   var st=document.getElementById('szStage');if(!st)return;
   var sign=document.getElementById('szSign'),img=document.getElementById('szImg'),ph=document.getElementById('szPh'),
       W=document.getElementById('szW'),H=document.getElementById('szH'),R=document.getElementById('szR'),lock=document.getElementById('szLock'),
-      fn=document.getElementById('szFn'),info=document.getElementById('szInfo'),file=document.getElementById('szFile'),name='';
+      fn=document.getElementById('szFn'),info=document.getElementById('szInfo'),file=document.getElementById('szFile'),name='',upFile=null;
   var ratio=80/50;
   function num(el){var n=parseFloat(String(el.value).replace(',','.'));return n>0?Math.min(n,1000):0}
   function draw(){
@@ -1783,7 +1863,7 @@ html.js-anim .strip .track{animation:none}
     r.onload=function(){
       img.onload=function(){
         if(img.naturalWidth&&img.naturalHeight){ratio=img.naturalWidth/img.naturalHeight;lock.checked=true;H.value=Math.round((num(W)||80)/ratio)}
-        img.hidden=false;ph.style.display='none';name=f.name;fn.textContent=f.name;draw();
+        img.hidden=false;ph.style.display='none';name=f.name;upFile=f;fn.textContent=f.name;draw();
       };
       img.src=r.result;
     };
@@ -1791,8 +1871,10 @@ html.js-anim .strip .track{animation:none}
   });
   document.getElementById('szSend').addEventListener('click',function(){
     var o=document.getElementById('opis');if(!o)return;
-    var t='Tabla / napis, velikost '+fmt(num(W))+' × '+fmt(num(H))+' cm'+(name?'. Dizajn: '+name+' (pošljem po e-pošti)':'')+'.';
+    var t='Tabla / napis, velikost '+fmt(num(W))+' × '+fmt(num(H))+' cm'+(name?'. Dizajn: '+name:'')+'.';
     o.value=o.value?t+'\n'+o.value:t;
+    window.PXAttach=window.PXAttach||{};
+    window.PXAttach.table={on:true,get:function(){return upFile?[{field:'tabla',blob:upFile,name:upFile.name}]:[]}};
   });
   window.addEventListener('resize',draw);
   new MutationObserver(draw).observe(document.querySelector('[data-view="table-in-napisi"]'),{attributes:true});

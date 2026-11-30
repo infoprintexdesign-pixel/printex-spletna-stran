@@ -31,13 +31,17 @@ Ta repozitorij je celotna spletna stran **Printex Design**. Urejata jo dva člov
 - Veliki naslovi podstrani imajo turkizno senco (razred `reg`).
 
 ## Obrazec za povpraševanje
-- Pošilja prek **Web3Forms** naravnost na info.printexdesign@gmail.com.
-- Ključ je v `site/index.html` v vrstici `var W3F_KEY='…'` (ključ je javen, to je v redu).
-- Polja: ime, **e-pošta** (obvezna, samo e-naslov – telefonske številke v obrazcu namenoma ni), »Kaj potrebujete?«. E-naslov se pošlje kot `email` in `replyto`, da gumb »Odgovori« v e-pošti odgovori naravnost stranki.
+- Pošilja prek **Netlify Forms** (obrazec `povprasevanje`), da gredo zraven tudi slike. Obvestila po e-pošti na info.printexdesign@gmail.com se nastavijo v Netlifyju (Project configuration → Notifications → Form submission notifications). Vsa povpraševanja so vidna tudi v Netlifyju pod »Forms«.
+- V `site/index.html` je skrit obrazec `<form name="povprasevanje" data-netlify="true" … hidden>` s seznamom vseh polj. Netlify ga prebere ob objavi – **novo polje ali datoteko dodaj tudi tja**, sicer se ne shrani.
+- Priloge iz oblikovalnikov (samo če je stranka v oblikovalniku kliknila »Pošlji povpraševanje«): `window.PXAttach.tekstil|nalepke|table = {on, get}`.
+  - Tekstil: `predogled-spredaj|zadaj|levo|desno` (JPG predogled izdelka z dizajnom) in `slika-…` (izvirna slika stranke).
+  - Nalepke: `nalepka`, table: `tabla` (izvirna datoteka stranke).
+  - Skupaj največ 7 MB na povpraševanje; kar ne gre zraven, je našteto v sporočilu.
+- Če Netlify ne uspe (npr. v predogledu na Claudu), se besedilo pošlje prek **Web3Forms** (ključ `var W3F_KEY='…'`, javen, to je v redu) – brez slik, z opombo. Če ne uspe niti to, stranka dobi gumb »Odpri v e-pošti« in »Kopiraj sporočilo«.
+- Polja: ime, **e-pošta** (obvezna, samo e-naslov – telefonske številke v obrazcu namenoma ni), »Kaj potrebujete?«. Polje e-pošte se pošlje kot `email` (Netlify) oz. `email`+`replyto` (Web3Forms), da gumb »Odgovori« odgovori naravnost stranki.
 - Telefonski številki podjetja ostaneta prikazani ob obrazcu.
 - Brez izbirnega seznama storitev.
-- Če pošiljanje ne uspe, stranka dobi gumb »Odpri v e-pošti« in »Kopiraj sporočilo«.
-- Obrazec deluje samo na pravi spletni strani (Netlify), ne v predogledu na Claudu.
+- Barva besedila v tekstilu se v povpraševanju izpiše z imenom (npr. »bela (#ffffff)«), prazna besedila se izpustijo.
 
 ## Pri urejanju
 - Spreminjaj samo to, kar je naročeno; ostalo pusti, kot je.
