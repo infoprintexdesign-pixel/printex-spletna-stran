@@ -43,6 +43,12 @@ Ta repozitorij je celotna spletna stran **Printex Design**. Urejata jo dva člov
 - Brez izbirnega seznama storitev.
 - Barva besedila v tekstilu se v povpraševanju izpiše z imenom (npr. »bela (#ffffff)«), prazna besedila se izpustijo.
 
+## Angleška različica (SL / EN)
+- Stran je napisana v slovenščini. Preklop **SL | EN** je desno zgoraj v glavi (`.lang`); izbira se zapomni, povezava na angleško stran je `https://printexdesign.si/?lang=en`.
+- Prevodi so v **`site/en.js`** (slovar `EN`: slovensko besedilo → angleško). Datoteka se naloži v `<head>` in ob EN zamenja besedila, tudi tista, ki jih pozneje nastavi JavaScript.
+- **Ko dodaš ali spremeniš besedilo na strani, dodaj/popravi tudi prevod v `site/en.js`** (ključ = slovensko besedilo točno tako, kot je na strani). Kar ni v slovarju, ostane na angleški strani v slovenščini.
+- Povpraševanje, ki ga oblikovalniki zapišejo v polje »Kaj potrebujete?«, ostane v slovenščini (bere ga Printex).
+
 ## Obiski
 - Števec **GoatCounter** (brez piškotkov, ni potrebno obvestilo o piškotkih) na dnu `site/index.html`. Statistika: https://printexdesign.goatcounter.com (račun na info@printexdesign.si).
 - Vsaka podstran se šteje kot svoja pot (`/nalepke`, `/tisk-na-tekstil` …), ker se podstrani menjajo z `#`.

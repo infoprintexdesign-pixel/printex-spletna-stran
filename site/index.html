@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="description" content="Nalepke za vsako priložnost, table in napisi, polepitev vozil in potisk oblačil. Pripravimo grafiko, natisnemo, izrežemo in namestimo.">
+<script src="en.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
@@ -74,6 +75,11 @@ nav a[aria-current="page"]{color:var(--text)}
 nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--teal)}
 .cta-top{margin-left:auto;padding:10px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
 .cta-top:hover{border-color:var(--m);color:var(--m)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
+.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:999px;cursor:pointer;min-width:38px}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed="true"]{background:var(--teal);color:#100f0d}
+.lang button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
 
 /* pogledi */
@@ -373,6 +379,9 @@ html.js-anim .strip .track{animation:none}
   .contact-box{padding:32px 22px}
   .menu-btn{display:block}
   .cta-top{display:none}
+  .lang{order:1;margin-left:auto}
+  .menu-btn{order:2;margin-left:0}
+  nav{order:3}
   .bar{flex-wrap:wrap;gap:12px}
   nav{display:none;width:100%;flex-direction:column;gap:2px;padding-bottom:10px}
   nav.open{display:flex}
@@ -408,8 +417,17 @@ html.js-anim .strip .track{animation:none}
       <a href="#kontakt">Kontakt</a>
     </nav>
     <a class="cta-top" href="#kontakt">Povpraševanje</a>
+    <div class="lang" role="group" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" lang="sl" title="Slovenščina">SL</button><button type="button" data-lang="en" lang="en" title="English">EN</button>
+    </div>
   </div>
 </header>
+<script>
+(function(){var l=window.PX_LANG||'sl';document.querySelectorAll('.lang button').forEach(function(b){
+  b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');
+  b.addEventListener('click',function(){if(b.dataset.lang!==l&&window.PXSetLang)window.PXSetLang(b.dataset.lang)});
+})})();
+</script>
 
 <main>
 
@@ -1581,7 +1599,7 @@ html.js-anim .strip .track{animation:none}
     addTextBtn.addEventListener('click', function () {
       var d = currentDesigns();
       var c = defaultCenter();
-      var layer = { value: 'Besedilo', color: '#111111', font: 'sans', state: { scale: 100, rotation: 0, x: c.x, y: c.y } };
+      var layer = { value: (window.PX_LANG === 'en' ? 'Text' : 'Besedilo'), color: '#111111', font: 'sans', state: { scale: 100, rotation: 0, x: c.x, y: c.y } };
       d.texts.push(layer);
       selectedKind = 'text';
       selectedTextIndex = d.texts.length - 1;
