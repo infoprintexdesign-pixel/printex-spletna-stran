@@ -856,7 +856,7 @@ html.js-anim .strip .track{animation:none}
           </div>
         </form>
         <!-- Netlify Forms: skrit obrazec, da Netlify ob objavi prepozna polja (tudi slike). Pošilja ga skripta »povpraševanje«. -->
-        <form name="povprasevanje" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+        <form name="povprasevanje" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden style="display:none!important" aria-hidden="true">
           <input type="hidden" name="form-name" value="povprasevanje"><input name="bot-field"><input type="hidden" name="subject">
           <input name="ime"><input type="email" name="email"><textarea name="sporocilo"></textarea>
           <input type="file" name="predogled-spredaj"><input type="file" name="predogled-zadaj"><input type="file" name="predogled-levo"><input type="file" name="predogled-desno">
