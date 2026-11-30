@@ -242,6 +242,8 @@
     'Odgovorimo s ponudbo in osnutkom grafike.': 'We reply with a quote and a draft of the artwork.',
     'Ime in priimek / podjetje': 'Name / company',
     'Kaj potrebujete?': 'What do you need?',
+    'Dodaj priponko': 'Add attachment',
+    'PDF, SVG, JPG, PNG, AI, EPS · do 5 datotek, skupaj 7 MB': 'PDF, SVG, JPG, PNG, AI, EPS · up to 5 files, 7 MB in total',
     'npr. nalepke z logotipom, napis na kombi, 20 majic … količina, mere, rok': 'e.g. stickers with a logo, lettering for a van, 20 T-shirts … quantity, dimensions, deadline',
     'Hvala, povpraševanje je poslano.': 'Thank you, your enquiry has been sent.',
     'Odgovorimo vam v najkrajšem možnem času.': 'We will get back to you as soon as possible.',
