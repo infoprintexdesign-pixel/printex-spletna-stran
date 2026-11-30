@@ -391,13 +391,10 @@ html.js-anim .strip .track{animation:none}
   .contact-box{padding:32px 22px}
   .menu-btn{display:block}
   .cta-top{display:none}
-  .lang{order:1;margin-left:auto}
-  .menu-btn{order:2;margin-left:0}
-  nav{order:3}
-  .bar>.social{display:none}
-  nav .nav-social{display:flex;padding:10px 0 2px}
-  nav .nav-social a{padding:0}
-  nav .nav-social a::after{display:none}
+  .bar>.social{order:1;margin-left:auto}
+  .lang{order:2;margin-left:0}
+  .menu-btn{order:3;margin-left:0}
+  nav{order:4}
   .bar{flex-wrap:wrap;gap:12px}
   nav{display:none;width:100%;flex-direction:column;gap:2px;padding-bottom:10px}
   nav.open{display:flex}
@@ -406,6 +403,11 @@ html.js-anim .strip .track{animation:none}
   .gallery figure:nth-child(1){grid-column:span 2;grid-row:span 2}
 }
 @media (max-width:520px){
+  .bar{gap:8px}
+  .bar>.social{gap:5px}
+  .bar>.social a{width:28px;height:28px}
+  .lang button{padding:6px 7px;min-width:32px}
+  .menu-btn{padding:8px 12px}
   .two{grid-template-columns:1fr}
   .info div{grid-template-columns:1fr;gap:2px}
   section{padding:70px 0}
