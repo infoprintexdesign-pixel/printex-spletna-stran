@@ -837,7 +837,7 @@ html.js-anim .strip .track{animation:none}
   <div class="banner"><div class="wrap">
     <div class="crumbs"><a href="#domov">Domov</a> / Kontakt</div>
     <h1><span class="reg" data-t="Kontakt">Kontakt</span></h1>
-    <p>Napišite, kaj potrebujete. Logotip ali fotografijo priložite v e-pošti.</p>
+    <p>Napišite, kaj potrebujete.</p>
   </div></div>
 </div>
 
@@ -1014,7 +1014,11 @@ html.js-anim .strip .track{animation:none}
     var getFiles=function(){
       var P=window.PXAttach||{},jobs=[];
       Object.keys(P).forEach(function(k){if(P[k].on)jobs.push(Promise.resolve(P[k].get()).catch(function(){return []}))});
-      return Promise.all(jobs).then(function(a){return (window.PXGetAtt?PXGetAtt():[]).concat([].concat.apply([],a))});
+      return Promise.all(jobs).then(function(a){
+        var all=(window.PXGetAtt?PXGetAtt():[]).concat([].concat.apply([],a));
+        /* izvirne datoteke (polna kakovost) imajo prednost, predogledi gredo zadnji */
+        return all.filter(function(x){return x&&String(x.field).indexOf('predogled-')!==0}).concat(all.filter(function(x){return x&&String(x.field).indexOf('predogled-')===0}));
+      });
     };
     getFiles().then(function(files){
       if(document.getElementById('botcheck').checked){done();return}
@@ -1030,6 +1034,7 @@ html.js-anim .strip .track{animation:none}
       return fetch('/',{method:'POST',body:fd}).then(function(r){
         if(!r.ok)throw new Error('netlify '+r.status);
         done();
+        if(skipped.length){var n=document.createElement('span');n.className='ok-note';n.textContent=(window.PX_LANG==='en'?' These files were too large to send with the form – please email them to info@printexdesign.si: ':' Te datoteke so bile prevelike za pošiljanje z obrazcem – pošljite jih na info@printexdesign.si: ')+skipped.join(', ');ok.appendChild(document.createElement('br'));ok.appendChild(n)}
       }).catch(function(){
         return web3(files.length?'\n\n(Priponk ni bilo mogoče priložiti: '+files.map(function(x){return x.name}).join(', ')+'. Prosite stranko, naj jih pošlje po e-pošti.)':'');
       });
@@ -1839,7 +1844,7 @@ html.js-anim .strip .track{animation:none}
           var sv = { c: canvas, x: ctx, g: garmentImg, s: currentSide, k: selectedKind, i: selectedTextIndex };
           canvas = off; ctx = off.getContext('2d'); garmentImg = gi; currentSide = side; selectedKind = null; selectedTextIndex = -1;
           try { render(); } finally { canvas = sv.c; ctx = sv.x; garmentImg = sv.g; currentSide = sv.s; selectedKind = sv.k; selectedTextIndex = sv.i; }
-          try { off.toBlob(function (b) { resolve(b); }, 'image/jpeg', 0.88); } catch (e) { resolve(null); }
+          try { off.toBlob(function (b) { resolve(b); }, 'image/jpeg', 0.92); } catch (e) { resolve(null); }
         };
         gi.src = GARMENTS[currentKey][side];
       });

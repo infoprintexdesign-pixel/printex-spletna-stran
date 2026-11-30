@@ -237,7 +237,7 @@
     /* kontakt in obrazec */
     'Kontakt – Printex Design': 'Contact – Printex Design',
     '/ Kontakt': '/ Contact',
-    'Napišite, kaj potrebujete. Logotip ali fotografijo priložite v e-pošti.': 'Tell us what you need. Attach your logo or photo in an email.',
+    'Napišite, kaj potrebujete.': 'Tell us what you need.',
     'Pošljite povpraševanje': 'Send us an enquiry',
     'Odgovorimo s ponudbo in osnutkom grafike.': 'We reply with a quote and a draft of the artwork.',
     'Ime in priimek / podjetje': 'Name / company',

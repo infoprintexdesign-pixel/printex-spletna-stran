@@ -39,7 +39,9 @@ Ta repozitorij je celotna spletna stran **Printex Design**. Urejata jo dva člov
   - Tekstil: `predogled-spredaj|zadaj|levo|desno` (JPG predogled izdelka z dizajnom) in `slika-…` (izvirna slika stranke).
   - Nalepke: `nalepka`, table: `tabla` (izvirna datoteka stranke).
   - Priponke, ki jih stranka doda v polju »Kaj potrebujete?« (gumb »Dodaj priponko«: PDF, SVG, JPG, PNG, WEBP, HEIC, AI, EPS, TIF; največ 5): `priponka-1` … `priponka-5` (`window.PXGetAtt`, `PXClearAtt`). Gredo pred slikami iz oblikovalnikov.
-  - Skupaj največ 7 MB na povpraševanje; kar ne gre zraven, je našteto v sporočilu.
+  - Izvirne datotek (priponke, `slika-…`, `nalepka`, `tabla`) se pošljejo nespremenjene, v polni kakovosti, in imajo prednost; predogledi (`predogled-…`) gredo zadnji.
+  - Skupaj največ 7 MB na povpraševanje (Netlify sprejme do 8 MB); kar ne gre zraven, je našteto v sporočilu, stranka pa dobi obvestilo, naj to pošlje na info@printexdesign.si.
+  - V e-mailu od Netlifyja so datoteke povezave (ne priponke); vse so tudi v Netlifyju pod Forms.
 - Če Netlify ne uspe (npr. v predogledu na Claudu), se besedilo pošlje prek **Web3Forms** (ključ `var W3F_KEY='…'`, javen, to je v redu) – brez slik, z opombo. Če ne uspe niti to, stranka dobi gumb »Odpri v e-pošti« in »Kopiraj sporočilo«.
 - Polja: ime, **e-pošta** (obvezna, samo e-naslov – telefonske številke v obrazcu namenoma ni), »Kaj potrebujete?«. Polje e-pošte se pošlje kot `email` (Netlify) oz. `email`+`replyto` (Web3Forms), da gumb »Odgovori« odgovori naravnost stranki.
 - Telefonski številki podjetja ostaneta prikazani ob obrazcu.
